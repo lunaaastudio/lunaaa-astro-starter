@@ -10,48 +10,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       <div class="cal-list">
 
-        <!-- Upcoming -->
-        <article class="cal-item is-upcoming">
-          <a class="cal-thumb" href="https://www.unrealengine.com/unreal-fest" target="_blank" rel="noopener">
-            <img src="/calendar/calendar-unreal-fest.jpg?v=2" alt="Unreal Fest Shanghai" loading="lazy" />
-          </a>
-          <div class="cal-body">
-            <div class="cal-top">
-              <span class="cal-when">
-                <span class="cal-month" data-i18n="cal.ufest.month">OCT</span>
-                <span class="cal-day">22–23</span>
-                <span class="cal-year">2026</span>
-              </span>
-              <span class="cal-badge" data-i18n="cal.upcoming">UPCOMING</span>
-            </div>
-            <h2 class="cal-name" data-i18n="cal.ufest.name">Unreal Fest Shanghai</h2>
-            <p class="cal-place" data-i18n="cal.ufest.place">Shanghai Tower · Shanghai, China</p>
-            <p class="cal-desc" data-i18n="cal.ufest.desc">Epic Games' flagship Unreal Engine community event — sessions, tech deep-dives, and the latest on UE across games, film & real-time.</p>
-            <a class="cal-visit" href="https://www.unrealengine.com/unreal-fest" target="_blank" rel="noopener" data-i18n="cal.visit">Official site ↗</a>
-          </div>
-        </article>
-
-        <article class="cal-item is-upcoming">
-          <a class="cal-thumb" href="https://awscommunity.cn/" target="_blank" rel="noopener">
-            <img src="/calendar/calendar-aws-day.jpg?v=2" alt="AWS User Group Community Day" loading="lazy" />
-          </a>
-          <div class="cal-body">
-            <div class="cal-top">
-              <span class="cal-when">
-                <span class="cal-month" data-i18n="cal.aws.month">OCT</span>
-                <span class="cal-day">17</span>
-                <span class="cal-year">2026</span>
-              </span>
-              <span class="cal-badge" data-i18n="cal.upcoming">UPCOMING</span>
-            </div>
-            <h2 class="cal-name" data-i18n="cal.aws.name">AWS User Group Community Day</h2>
-            <p class="cal-place" data-i18n="cal.aws.place">Shenzhen · Guangdong, China</p>
-            <p class="cal-desc" data-i18n="cal.aws.desc">A community-led conference by the AWS User Group — technical talks, hands-on workshops and peer-to-peer learning across cloud, AI/ML & architecture.</p>
-            <a class="cal-visit" href="https://awscommunity.cn/" target="_blank" rel="noopener" data-i18n="cal.visit">Official site ↗</a>
-          </div>
-        </article>
-
-        <!-- Attended -->
+        <!-- Newest first -->
         <article class="cal-item">
           <a class="cal-thumb" href="https://modelscope.cn/DevCon2026" target="_blank" rel="noopener">
             <img src="/calendar/calendar-modelscope-devcon.jpg?v=1" alt="ModelScope DevCon 2026" loading="lazy" />
@@ -89,6 +48,46 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <p class="cal-place" data-i18n="cal.zmaster.place">Beijing · Shanghai, China</p>
             <p class="cal-desc" data-i18n="cal.zmaster.desc">Zhihu Games and BGM Game Show brought legendary creators on stage — James Ohlen (Baldur's Gate), Maciej Sułecki (This War of Mine / Frostpunk) and Jeff Kaplan (Overwatch) — sharing craft, storytelling and the future of game development.</p>
             <a class="cal-visit" href="https://www.gamersky.com/news/202611/2255390.shtml" target="_blank" rel="noopener" data-i18n="cal.visit">Official site ↗</a>
+          </div>
+        </article>
+
+        <article class="cal-item">
+          <a class="cal-thumb" href="https://www.unrealengine.com/unreal-fest" target="_blank" rel="noopener">
+            <img src="/calendar/calendar-unreal-fest.jpg?v=2" alt="Unreal Fest Shanghai" loading="lazy" />
+          </a>
+          <div class="cal-body">
+            <div class="cal-top">
+              <span class="cal-when">
+                <span class="cal-month" data-i18n="cal.ufest.month">OCT</span>
+                <span class="cal-day">22–23</span>
+                <span class="cal-year">2026</span>
+              </span>
+              <span class="cal-badge is-done" data-i18n="cal.attended">ATTENDED</span>
+            </div>
+            <h2 class="cal-name" data-i18n="cal.ufest.name">Unreal Fest Shanghai</h2>
+            <p class="cal-place" data-i18n="cal.ufest.place">Shanghai Tower · Shanghai, China</p>
+            <p class="cal-desc" data-i18n="cal.ufest.desc">Epic Games' flagship Unreal Engine community event — sessions, tech deep-dives, and the latest on UE across games, film & real-time.</p>
+            <a class="cal-visit" href="https://www.unrealengine.com/unreal-fest" target="_blank" rel="noopener" data-i18n="cal.visit">Official site ↗</a>
+          </div>
+        </article>
+
+        <article class="cal-item">
+          <a class="cal-thumb" href="https://awscommunity.cn/" target="_blank" rel="noopener">
+            <img src="/calendar/calendar-aws-day.jpg?v=2" alt="AWS User Group Community Day" loading="lazy" />
+          </a>
+          <div class="cal-body">
+            <div class="cal-top">
+              <span class="cal-when">
+                <span class="cal-month" data-i18n="cal.aws.month">OCT</span>
+                <span class="cal-day">17</span>
+                <span class="cal-year">2026</span>
+              </span>
+              <span class="cal-badge is-done" data-i18n="cal.attended">ATTENDED</span>
+            </div>
+            <h2 class="cal-name" data-i18n="cal.aws.name">AWS User Group Community Day</h2>
+            <p class="cal-place" data-i18n="cal.aws.place">Shenzhen · Guangdong, China</p>
+            <p class="cal-desc" data-i18n="cal.aws.desc">A community-led conference by the AWS User Group — technical talks, hands-on workshops and peer-to-peer learning across cloud, AI/ML & architecture.</p>
+            <a class="cal-visit" href="https://awscommunity.cn/" target="_blank" rel="noopener" data-i18n="cal.visit">Official site ↗</a>
           </div>
         </article>
 
