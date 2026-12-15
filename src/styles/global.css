@@ -543,8 +543,10 @@ html[lang=zh-CN] .bio{line-height:1.85}
 .cal-month{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--blue);text-transform:uppercase}
 .cal-day{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1;color:var(--ink)}
 .cal-year{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:.04em}
+.cal-badges{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cal-badge{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;padding:5px 13px;border-radius:999px;border:1px solid var(--blue);color:var(--blue);white-space:nowrap}
 .cal-badge.is-done{background:var(--ice);border-color:transparent;color:rgba(11,18,38,.62)}
+.cal-badge.is-speaker{background:var(--blue);border-color:var(--blue);color:#fff}
 .cal-item.is-upcoming .cal-badge{background:var(--blue);color:#fff}
 .cal-name{font-family:var(--serif);font-size:24px;font-weight:500;margin:10px 0 0;color:var(--ink)}
 .cal-place{margin-top:6px;font-size:14px;color:var(--muted);letter-spacing:.02em}
