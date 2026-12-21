@@ -187,11 +187,6 @@ html[lang=zh-CN] .hero-skills span{letter-spacing:.05em}
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat}
-.scene-goobo{
-  background-color:#0a4d8f;
-  background-size:cover;
-  background-position:center 15%;
-  background-repeat:no-repeat}
 .lab-b,.lab-c{background:var(--blue)}
 .lab-paige{
   position:relative;
