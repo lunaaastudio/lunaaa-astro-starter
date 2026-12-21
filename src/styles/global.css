@@ -561,7 +561,11 @@ html[lang=zh-CN] .bio{line-height:1.85}
 ::-webkit-scrollbar-thumb{background:rgba(28,18,48,.22);border-radius:999px;border:2px solid #faf8ff}
 ::-webkit-scrollbar-thumb:hover{background:rgba(28,18,48,.4)}
 
-/* custom cursor: small blue dot, never blocks clicks */
+/* custom cursor: purple dot, never blocks clicks */
+.fireworks-canvas{
+  position:fixed;inset:0;z-index:9998;pointer-events:none;
+  width:100%;height:100%
+}
 .cursor-ring{
   position:fixed;top:0;left:0;z-index:9999;pointer-events:none;
   width:14px;height:14px;border-radius:50%;
@@ -577,7 +581,7 @@ html[lang=zh-CN] .bio{line-height:1.85}
   body,a,button,.work-card{cursor:none}
 }
 @media (hover:none),(pointer:coarse){
-  .cursor-ring{display:none}
+  .cursor-ring,.fireworks-canvas{display:none}
 }
 
 @media (max-width:1024px){
