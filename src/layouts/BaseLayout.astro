@@ -20,6 +20,7 @@ const {
   </head>
   <body>
     <div class="cursor-ring" aria-hidden="true"></div>
+    <canvas class="fireworks-canvas" aria-hidden="true"></canvas>
     <Header />
     <slot />
     <Footer />
@@ -334,7 +335,7 @@ const {
         targets.forEach((el) => { el.classList.add("reveal"); io.observe(el); });
       })();
 
-      /* custom cursor: gradient blue circle */
+      /* custom cursor: gradient purple circle */
       (function () {
         const ring = document.querySelector(".cursor-ring");
         if (!ring || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
@@ -353,6 +354,94 @@ const {
         document.querySelectorAll("a, button").forEach((el) => {
           el.addEventListener("mouseenter", () => ring.classList.add("is-hover"));
           el.addEventListener("mouseleave", () => ring.classList.remove("is-hover"));
+        });
+      })();
+
+      /* mouse fireworks trail */
+      (function () {
+        const canvas = document.querySelector(".fireworks-canvas");
+        if (!canvas || !window.matchMedia("(hover:hover) and (pointer:fine)").matches ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        let w = 0, h = 0;
+        function resize() {
+          const dpr = Math.min(devicePixelRatio || 1, 2);
+          w = innerWidth; h = innerHeight;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          canvas.style.width = w + "px";
+          canvas.style.height = h + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        addEventListener("resize", resize);
+
+        const MAX = 280;
+        const parts = [];
+        let running = false;
+        function pickHue() {
+          return Math.random() < 0.82 ? 262 + Math.random() * 52 : 38 + Math.random() * 20;
+        }
+        function spawn(x, y, vxBias, vyBias, burst) {
+          const a = Math.random() * Math.PI * 2;
+          const spd = burst ? 1.6 + Math.random() * 3.6 : 0.3 + Math.random() * 1.6;
+          if (parts.length >= MAX) parts.shift();
+          parts.push({
+            x, y, px: x, py: y,
+            vx: Math.cos(a) * spd + (vxBias || 0),
+            vy: Math.sin(a) * spd + (vyBias || 0),
+            life: 0,
+            max: burst ? 34 + Math.random() * 26 : 22 + Math.random() * 24,
+            size: burst ? 1.4 + Math.random() * 1.6 : 0.9 + Math.random() * 1.4,
+            h: pickHue(),
+            l: 58 + Math.random() * 18
+          });
+        }
+        function start() { if (!running) { running = true; requestAnimationFrame(frame); } }
+        function frame() {
+          ctx.clearRect(0, 0, w, h);
+          ctx.globalCompositeOperation = "lighter";
+          for (let i = parts.length - 1; i >= 0; i--) {
+            const p = parts[i];
+            p.px = p.x; p.py = p.y;
+            p.vx *= 0.96; p.vy = p.vy * 0.96 + 0.045;
+            p.x += p.vx; p.y += p.vy;
+            p.life++;
+            const t = 1 - p.life / p.max;
+            if (t <= 0) { parts.splice(i, 1); continue; }
+            const alpha = t * t;
+            ctx.strokeStyle = "hsla(" + p.h + ",92%," + p.l + "%," + alpha + ")";
+            ctx.lineWidth = p.size * t + 0.3;
+            ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+            ctx.fillStyle = "hsla(" + p.h + ",95%," + Math.min(88, p.l + 14) + "%," + alpha + ")";
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.55 * t + 0.2, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.globalCompositeOperation = "source-over";
+          if (parts.length) requestAnimationFrame(frame);
+          else running = false;
+        }
+        let lx = null, ly = null, acc = 0;
+        addEventListener("mousemove", (e) => {
+          const x = e.clientX, y = e.clientY;
+          if (lx !== null) {
+            const dx = x - lx, dy = y - ly;
+            acc += Math.hypot(dx, dy);
+            const n = Math.min(3, Math.floor(acc / 14));
+            if (n > 0) {
+              acc -= n * 14;
+              for (let i = 0; i < n; i++) {
+                spawn(x + (Math.random() - .5) * 6, y + (Math.random() - .5) * 6, -dx * 0.03, -dy * 0.03, false);
+              }
+            }
+          }
+          lx = x; ly = y;
+          start();
+        });
+        addEventListener("mousedown", (e) => {
+          for (let i = 0; i < 22; i++) spawn(e.clientX, e.clientY, 0, 0, true);
+          start();
         });
       })();
     </script>
