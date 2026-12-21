@@ -21,9 +21,9 @@ make_book_cover.py — 统一生成 Library 书封封面
 输出：
     public/library-<slug>.jpg  (860x500, 约 35-60KB)
 
-背景参数（与 library-flow.jpg 实测一致，勿改）：
-    - 底色   RGB(146, 225, 240)
-    - 环线   RGB(136, 215, 230)，间距 34px，宽 1px（2x 超采样后缩放）
+背景参数（紫色主题，与现有 library-*.jpg 实测一致，勿改）：
+    - 底色   RGB(221, 214, 254)
+    - 环线   RGB(211, 203, 244)，间距 34px，宽 1px（2x 超采样后缩放）
     - 环线半径带 ±2px 随机抖动，模拟手绘有机感
     - 书封高度 405px，垂直居中，带高斯模糊投影
 """
@@ -35,12 +35,12 @@ import random
 import sys
 
 # ---------------------------------------------------------------------------
-# 权威背景参数（从 library-flow.jpg 实测提取，保持一致）
+# 权威背景参数（紫色主题，与现有 library-*.jpg 保持一致）
 # ---------------------------------------------------------------------------
 CANVAS_W = 860
 CANVAS_H = 500
-BG_COLOR = (146, 225, 240)      # 底色
-RING_COLOR = (136, 215, 230)    # 环线颜色
+BG_COLOR = (221, 214, 254)      # 底色（浅紫 #ddd6fe）
+RING_COLOR = (211, 203, 244)    # 环线颜色（略深紫）
 RING_SPACING = 34               # 环线间距（px）
 RING_START = 14                 # 起始半径
 RING_END = 700                  # 结束半径
@@ -50,7 +50,7 @@ SUPERSAMPLE = 2                 # 超采样倍数
 BLUR_SIGMA = 0.6                # 线条模糊（2x 画布上的 sigma）
 BOOK_HEIGHT = 405               # 书封目标高度（px）
 SHADOW_BLUR = 14                # 投影模糊半径
-SHADOW_COLOR = (20, 60, 80)     # 投影颜色
+SHADOW_COLOR = (70, 40, 110)    # 投影颜色（深紫）
 SHADOW_ALPHA = 90               # 投影透明度
 JPEG_QUALITY = 86               # 输出质量
 
