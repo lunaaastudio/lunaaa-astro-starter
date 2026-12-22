@@ -269,6 +269,29 @@ html[lang=zh-CN] .pill{letter-spacing:.05em}
 .work-card.is-hidden{display:none}
 
 
+/* Library: horizontal shelf — 6 books per view, scroll for more */
+#library .card-grid{
+  display:flex;flex-wrap:nowrap;
+  gap:26px;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity;
+  padding:6px 0 18px
+}
+#library .card-grid > .work-card{
+  flex:0 0 calc((100% - 130px) / 6);
+  min-width:0;scroll-snap-align:start
+}
+/* 窄卡片排版：避免 6 本一排时文字堆叠 */
+#library .thumb{margin-bottom:12px}
+#library .card-line{gap:8px}
+#library .card-line h3{font-size:16px;line-height:1.35}
+#library .card-line span{font-size:11px}
+#library .work-card p{font-size:11.5px;line-height:1.6;letter-spacing:0;margin-top:6px}
+#library .tag{font-size:10px;padding:2px 8px 3px;margin-right:6px}
+#library .status{font-size:10px;padding:2px 8px 3px}
+#library .work-card .bio{font-size:12.5px;line-height:1.65;margin-top:6px}
+
 .library-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
 .filter-btn{
   font:inherit;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
@@ -681,3 +704,16 @@ html[lang=zh-CN] .bio{line-height:1.85}
 }
 /* 防止任何媒体内容撑破视口宽度 */
 img,svg,canvas{max-width:100%}
+
+/* Library 横向书架的响应式卡片宽度 */
+@media (min-width:641px) and (max-width:1200px){
+  #library .card-grid{gap:20px}
+  #library .card-grid > .work-card{flex-basis:calc((100% - 100px) / 6)}
+}
+@media (max-width:640px){
+  #library .card-grid{gap:16px}
+  #library .card-grid > .work-card{flex-basis:calc((100% - 32px) / 2)}
+}
+@media (max-width:400px){
+  #library .card-grid > .work-card{flex-basis:74%}
+}
