@@ -196,6 +196,14 @@ html[lang=zh-CN] .hero-skills span{letter-spacing:.05em}
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat}
+.scene-bubble{
+  background-color:#ede9fe;
+  background-image:
+    radial-gradient(circle at 24% 32%,rgba(167,139,250,.8) 0 17%,transparent 18%),
+    radial-gradient(circle at 63% 64%,rgba(124,58,237,.55) 0 21%,transparent 22%),
+    radial-gradient(circle at 84% 24%,rgba(196,181,253,.95) 0 11%,transparent 12%),
+    linear-gradient(135deg,#f5f3ff,#ddd6fe)
+}
 .scene-shelter{
   background-color:#5a189a;
   background-size:cover;
@@ -268,6 +276,11 @@ html[lang=zh-CN] .pill{letter-spacing:.05em}
 .work-card .bio{font-size:14px;line-height:1.75;color:rgba(28,18,48,.76);margin:8px 0 0;letter-spacing:0}
 .work-card.is-hidden{display:none}
 
+
+/* GAME PROJECTS: 4 张卡片铺满一行，避免 3 列下第二行落单 */
+#work .card-grid{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1200px){#work .card-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){#work .card-grid{grid-template-columns:1fr}}
 
 /* Library: horizontal shelf — 6 books per view, scroll for more */
 #library .card-grid{
