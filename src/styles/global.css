@@ -132,12 +132,8 @@ html[lang=zh-CN] .hero-skills span{letter-spacing:.05em}
 .hero-full .art-caption.left{left:26px;right:auto;top:auto}
 .hero-full .art-caption.right{
   right:26px;
-  background:rgba(250,248,255,.88);
-  border:1px solid rgba(124,58,237,.3);
-  border-radius:999px;padding:7px 17px 8px;
-  color:#6d28d9;font-weight:600;
-  text-shadow:none;
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)
+  color:#fff;font-weight:600;
+  text-shadow:0 1px 3px rgba(28,18,48,.85),0 2px 14px rgba(28,18,48,.6)
 }
 .art-panel:before{
   content:"";position:absolute;inset:auto -10% 28% -10%;height:30%;
