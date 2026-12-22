@@ -274,7 +274,7 @@ html[lang=zh-CN] .pill{letter-spacing:.05em}
 .work-card.is-hidden{display:none}
 
 
-/* GAME PROJECTS: 5 张卡片，桌面 3 列两行（3+2） */
+/* GAME PROJECTS: 6 张卡片，桌面 3 列两行（3+3） */
 #work .card-grid{grid-template-columns:repeat(3,1fr)}
 @media (max-width:1200px){#work .card-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){#work .card-grid{grid-template-columns:1fr}}
