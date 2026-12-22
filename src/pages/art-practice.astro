@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Art Practice — Luna Chen">
+  <main class="shell">
+    <section class="art-page">
+      <p class="eyebrow" data-i18n="art.eyebrow">ART PRACTICE</p>
+      <h1 data-i18n="art.title">Works, exhibitions &amp; experiments.</h1>
+      <p class="art-lede" data-i18n="art.lede">A selection of my art practice — installations, exhibitions and visual experiments beyond games.</p>
+
+      <div class="art-list">
+
+        <!-- Placeholder entry: replace with real works (image, title, year, kind, place, description) -->
+        <article class="art-item">
+          <div class="art-thumb" aria-hidden="true"></div>
+          <div class="art-body">
+            <div class="art-top">
+              <span class="art-when"><span class="art-year" data-i18n="art.1.year">2026</span></span>
+              <span class="art-badge" data-i18n="art.1.kind">Installation</span>
+            </div>
+            <h2 class="art-name" data-i18n="art.1.name">Untitled Work</h2>
+            <p class="art-place" data-i18n="art.1.place">Venue · City</p>
+            <p class="art-desc" data-i18n="art.1.desc">A short description of the work goes here — materials, scale, and the idea behind it.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="art-empty" data-i18n="art.empty">More works coming soon.</p>
+    </section>
+  </main>
+</BaseLayout>
