@@ -609,7 +609,6 @@ html[lang=zh-CN] .bio{line-height:1.85}
 .art-page{min-height:75vh;padding:70px 0 90px;max-width:960px}
 .art-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .art-head h1{font-family:var(--sans);font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0;color:var(--ink)}
-.art-head-label{font-size:14px;color:var(--muted);letter-spacing:.04em}
 .art-threads{margin-top:14px}
 .art-thread{padding:32px 0}
 .art-thread-title{font-family:var(--sans);font-size:19px;font-weight:700;letter-spacing:.01em;margin:0;color:var(--ink)}
