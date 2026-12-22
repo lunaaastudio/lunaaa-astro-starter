@@ -265,10 +265,6 @@ html[lang=zh-CN] .thumb-soon{letter-spacing:.3em;padding-left:.3em}
   transition:background .25s ease,border-color .25s ease
 }
 .work-card:hover .pill{background:rgba(124,58,237,.11);border-color:rgba(124,58,237,.4)}
-.pill-lang{
-  background:rgba(34,168,118,.07);border-color:rgba(34,168,118,.28);color:#1f9d6b
-}
-.work-card:hover .pill-lang{background:rgba(34,168,118,.13);border-color:rgba(34,168,118,.45)}
 .card-meta .meta{font-size:12.5px;color:rgba(28,18,48,.64);letter-spacing:.05em}
 html[lang=zh-CN] .pill{letter-spacing:.05em}
 
