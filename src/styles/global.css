@@ -630,6 +630,9 @@ html[lang=zh-CN] .bio{line-height:1.85}
 .art-shots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
 .art-shots .art-shot{aspect-ratio:4/3;object-fit:cover}
 @media (max-width:640px){.art-shots{grid-template-columns:repeat(3,1fr);gap:8px}}
+.art-pile{margin-top:22px;max-width:760px;columns:3;column-gap:12px}
+.art-pile img{display:block;width:100%;height:auto;margin:0 0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--mist);break-inside:avoid}
+@media (max-width:640px){.art-pile{columns:2;column-gap:8px}.art-pile img{margin-bottom:8px}}
 .art-placeholder{margin-top:20px;aspect-ratio:16/9;max-width:760px;border-radius:12px;border:1px dashed rgba(124,58,237,.35);background:linear-gradient(135deg,#ede9fe,#ddd6fe 55%,#c4b5fd);display:flex;align-items:center;justify-content:center}
 .art-placeholder span{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(124,58,237,.72)}
 @media (max-width:640px){
