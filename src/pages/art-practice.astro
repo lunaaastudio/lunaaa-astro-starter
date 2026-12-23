@@ -28,13 +28,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <p data-i18n="art.1.p5">Here, Zhuangzi underscores the significance of a carefree inner shelter for individuals. By juxtaposing my personal experiences with Zhuangzi's carefree spiritual portrayal, I strive to attain the ideal state he describes. My goal is to utilize this journey to heal past wounds and uneasy feelings as someone living abroad, seeking inner peace and a spiritual haven within a sense of belonging.</p>
           </div>
           <div class="art-gallery">
-            <img class="art-shot art-shot-main" src="/art-practice/tls-1.jpg" alt="The Land of Nothingness — exhibition view at :iidrr Gallery, New York" loading="lazy" />
+            <img class="art-shot art-shot-main" src="/art-practice/tls-1.jpg" alt="The Land of Nothingness — exhibition view at :iidrr Gallery, New York" loading="lazy" tabindex="0" role="button" />
             <div class="art-shots">
-              <img class="art-shot" src="/art-practice/tls-2.jpg" alt="Visitors at the exhibition" loading="lazy" />
-              <img class="art-shot" src="/art-practice/tls-3.jpg" alt="Interactive screen installation" loading="lazy" />
-              <img class="art-shot" src="/art-practice/tls-4.jpg" alt="Painting: Life lasts a hundred years. Why are you sad?" loading="lazy" />
-              <img class="art-shot" src="/art-practice/tls-5.jpg" alt="Holding a textile flag in front of the New York skyline" loading="lazy" />
-              <img class="art-shot" src="/art-practice/tls-6.jpg" alt="Detail of the textile flag" loading="lazy" />
+              <img class="art-shot" src="/art-practice/tls-2.jpg" alt="Visitors at the exhibition" loading="lazy" tabindex="0" role="button" />
+              <img class="art-shot" src="/art-practice/tls-3.jpg" alt="Interactive screen installation" loading="lazy" tabindex="0" role="button" />
+              <img class="art-shot" src="/art-practice/tls-4.jpg" alt="Painting: Life lasts a hundred years. Why are you sad?" loading="lazy" tabindex="0" role="button" />
+              <img class="art-shot" src="/art-practice/tls-5.jpg" alt="Holding a textile flag in front of the New York skyline" loading="lazy" tabindex="0" role="button" />
+              <img class="art-shot" src="/art-practice/tls-6.jpg" alt="Detail of the textile flag" loading="lazy" tabindex="0" role="button" />
             </div>
           </div>
         </article>
@@ -68,4 +68,43 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
     </section>
   </main>
+
+  <dialog class="lightbox" id="artLightbox" aria-label="Image preview">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" aria-label="Close">×</button>
+      <img class="lightbox-img" alt="" />
+      <p class="lightbox-cap"></p>
+    </div>
+  </dialog>
+
+  <script is:inline>
+    (function () {
+      var lb = document.getElementById("artLightbox");
+      if (!lb) return;
+      var lbImg = lb.querySelector(".lightbox-img");
+      var lbCap = lb.querySelector(".lightbox-cap");
+      var closeBtn = lb.querySelector(".lightbox-close");
+
+      function open(img) {
+        lbImg.src = img.getAttribute("src");
+        lbImg.alt = img.getAttribute("alt") || "";
+        lbCap.textContent = img.getAttribute("alt") || "";
+        if (typeof lb.showModal === "function") lb.showModal();
+        else lb.setAttribute("open", "");
+      }
+
+      var shots = document.querySelectorAll(".art-gallery .art-shot");
+      shots.forEach(function (img) {
+        img.addEventListener("click", function () { open(img); });
+        img.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); }
+        });
+      });
+
+      closeBtn.addEventListener("click", function () { lb.close(); });
+      lb.addEventListener("click", function (e) {
+        if (e.target === lb || e.target.classList.contains("lightbox-inner")) lb.close();
+      });
+    })();
+  </script>
 </BaseLayout>
