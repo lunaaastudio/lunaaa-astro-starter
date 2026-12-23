@@ -153,6 +153,26 @@ const {
           "art.4.title": "Interactive & Experimental Media",
           "art.4.meta": "Creative Coding · Moving Image · Interactive Art",
           "art.4.desc": "Selected experimental media works from my NYU and CalArts years.",
+          "art.back": "← Art Practice",
+          "art.1.lede": "A sanctuary to lay down a restless soul — solo exhibition at :iidrr Gallery, New York.",
+          "art.1.cta": "View project →",
+          "art.views.title": "Exhibition Views",
+          "art.works.title": "Selected Works",
+          "art.views.1": "The Land of Nothingness — exhibition view at :iidrr Gallery, New York",
+          "art.views.2": "Visitors at the exhibition",
+          "art.views.3": "Interactive screen installation",
+          "art.views.4": "Painting: Life lasts a hundred years. Why are you sad?",
+          "art.views.5": "Holding a textile flag in front of the New York skyline",
+          "art.views.6": "Detail of the textile flag",
+          "art.works.1": "Butterflies in a pink window frame — installation",
+          "art.works.2": "Butterfly installation with projected landscape",
+          "art.works.3": "Homeland — interactive map on screen",
+          "art.works.4": "Flag over New York — photograph on canvas",
+          "art.works.5": "Glass tree sculpture",
+          "art.works.6": "Pink painting with the text work Life lasts a hundred years",
+          "art.works.7": "Performance — lying on the grass under a printed blanket",
+          "art.works.8": "Pink painting and flag installation",
+          "art.works.9": "Printed booklets on a wall shelf",
           "cal.upcoming": "UPCOMING", "cal.attended": "ATTENDED", "cal.speaker": "SPEAKER", "cal.visit": "Official site ↗",
           "cal.ufest.month": "OCT", "cal.ufest.name": "Unreal Fest Shanghai",
           "cal.ufest.place": "Shanghai Tower · Shanghai, China",
@@ -309,6 +329,26 @@ const {
           "art.4.title": "Interactive & Experimental Media",
           "art.4.meta": "Creative Coding · Moving Image · Interactive Art",
           "art.4.desc": "筛选 NYU 和 CalArts 阶段具有代表性的实验媒体作品。",
+          "art.back": "← 艺术实践",
+          "art.1.lede": "安放躁动灵魂的庇护所——纽约 :iidrr Gallery 个展。",
+          "art.1.cta": "查看项目 →",
+          "art.views.title": "展览现场",
+          "art.works.title": "展品",
+          "art.views.1": "《无何有之乡》——纽约 :iidrr Gallery 展览现场",
+          "art.views.2": "展览现场的观众",
+          "art.views.3": "屏幕互动装置",
+          "art.views.4": "画作《人生百年，何事伤悲》",
+          "art.views.5": "在纽约天际线前举起织物旗",
+          "art.views.6": "织物旗局部",
+          "art.works.1": "粉色窗框中的蝴蝶装置",
+          "art.works.2": "蝴蝶装置与山景投影",
+          "art.works.3": "《Homeland》屏幕互动地图",
+          "art.works.4": "《纽约举旗》摄影，画布",
+          "art.works.5": "玻璃树雕塑",
+          "art.works.6": "粉色画作与文字作品《人生百年》",
+          "art.works.7": "行为表演——印花毯下的草地",
+          "art.works.8": "粉色画作与旗子装置",
+          "art.works.9": "墙架上的印刷小册子",
           "cal.upcoming": "即将参加", "cal.attended": "已参加", "cal.speaker": "演讲嘉宾", "cal.visit": "官方网站 ↗",
           "cal.ufest.month": "10月", "cal.ufest.name": "Unreal Fest 上海站",
           "cal.ufest.place": "上海中心大厦 · 中国上海",
@@ -352,6 +392,10 @@ const {
         document.querySelectorAll("[data-i18n-attr-title]").forEach((el) => {
           const v = I18N[lang][el.dataset.i18nAttrTitle];
           if (v != null) el.setAttribute("data-title", v);
+        });
+        document.querySelectorAll("[data-i18n-attr-alt]").forEach((el) => {
+          const v = I18N[lang][el.dataset.i18nAttrAlt];
+          if (v != null) el.setAttribute("alt", v);
         });
         document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
         const t = document.getElementById("langToggle");
