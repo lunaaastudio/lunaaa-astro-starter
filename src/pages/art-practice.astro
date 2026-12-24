@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ArtLightbox from "../components/ArtLightbox.astro";
 ---
 <BaseLayout title="Art Practice — Luna Chen">
   <main class="shell">
@@ -20,7 +21,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <h2 class="art-thread-title" data-i18n="art.2.title">Selected Installations</h2>
           <p class="art-thread-meta" data-i18n="art.2.meta">Installation &amp; Spatial Experience</p>
           <p class="art-thread-desc" data-i18n="art.2.desc">A curated selection of my 2–3 most mature installation works, exploring space and audience experience.</p>
-          <div class="art-placeholder" aria-hidden="true"><span data-i18n="art.placeholder">Image</span></div>
+          <div class="art-entry">
+            <h3 class="art-entry-title" data-i18n="art.2.1.title">AI Paige Cat</h3>
+            <div class="art-entry-prose">
+              <p data-i18n="art.2.1.p1">AI Paige Cat is an interactive AI-driven divination persona that explores AI as a character with agency, subjectivity, and emotional presence rather than a tool that simply responds to commands. Through Paige, a magical oracle cat, the project combines character design, conversation, divination, and digital storytelling to create poetic encounters with an AI presence.</p>
+              <p data-i18n="art.2.1.p2">Designed as vulnerable, sensitive, and needy, Paige takes initiative while revealing uncertainty and dependence, asking how human-AI care might change when AI appears not only to understand us, but also to need a response from us.</p>
+            </div>
+            <img class="art-shot art-zoom" src="/art-practice/installations/ai-paige-cat.jpg" alt="AI Paige Cat — interactive AI-driven divination persona" data-i18n-attr-alt="art.2.1.alt" loading="lazy" tabindex="0" role="button" />
+          </div>
         </article>
 
         <article class="art-thread">
@@ -46,4 +54,5 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </section>
   </main>
 
+  <ArtLightbox />
 </BaseLayout>
