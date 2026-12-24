@@ -643,6 +643,10 @@ html[lang=zh-CN] .bio{line-height:1.85}
 .art-pile{margin-top:22px;max-width:760px;columns:3;column-gap:12px}
 .art-pile img{display:block;width:100%;height:auto;margin:0 0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--mist);break-inside:avoid}
 @media (max-width:640px){.art-pile{columns:2;column-gap:8px}.art-pile img{margin-bottom:8px}}
+/* Selected Paintings — uniform 3x2 grid: every artwork renders in an identical box (3:4), fully visible, never cropped. */
+.art-pile-paintings{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.art-pile-paintings img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;margin:0;background:var(--mist)}
+@media (max-width:640px){.art-pile-paintings{grid-template-columns:repeat(2,1fr);gap:8px}}
 .art-gallery .art-shot{cursor:zoom-in}
 .lightbox{border:0;padding:0;margin:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;background:transparent}
 .lightbox::backdrop{background:rgba(28,18,48,.9)}

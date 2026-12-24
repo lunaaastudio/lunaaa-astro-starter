@@ -15,6 +15,7 @@ import ArtLightbox from "../components/ArtLightbox.astro";
           <p class="art-thread-meta" data-i18n="art.1.meta">Art Solo Exhibition · :iidrr Gallery, New York</p>
           <p class="art-thread-desc" data-i18n="art.1.lede">A sanctuary to lay down a restless soul — solo exhibition at :iidrr Gallery, New York.</p>
           <a class="art-more" href="/art-practice/the-land-of-nothingness" data-i18n="art.1.cta">View project →</a>
+          <img class="art-shot art-zoom art-thread-shot" src="/art-practice/tls-1.jpg" alt="The Land of Nothingness — exhibition view at :iidrr Gallery, New York" data-i18n-attr-alt="art.1.img" loading="lazy" tabindex="0" role="button" />
         </article>
 
         <article class="art-thread">
@@ -35,18 +36,31 @@ import ArtLightbox from "../components/ArtLightbox.astro";
               <img class="art-shot art-zoom" src="/art-practice/installations/paige-4.jpg" alt="AI Paige Cat — outdoor installation, visitor posing beside it" data-i18n-attr-alt="art.2.1.shot4" loading="lazy" tabindex="0" role="button" />
             </div>
           </div>
+          <div class="art-entry">
+            <h3 class="art-entry-title" data-i18n="art.2.2.title">Rising</h3>
+            <div class="art-entry-prose">
+              <p data-i18n="art.2.2.p1">Rising is a collaborative, interactive experience built around a real-world environmental crisis. It brings together scientific modeling, an interactive installation and a card game: five players step into the installation, where animated projections and procedural lighting shift with projected climate data for New York City and the polar regions, from 2022 to 2042.</p>
+              <p data-i18n="art.2.2.p2">As project director I led concept iteration and prototyping, and integrated physical computing, game mechanics, animation, UI and sound. Built in 2022 with Arduino Uno, Unity and Python, with Annie Li (physical computing), Ruijie Sun (data modeling), Henry Haoyu Wang and Marjorie Yang (animation), and Leo Ji (game design). Presented at Cumulus Conference Detroit 2022 and This Is Not A Drill at NYU Bobst Library.</p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=yML0s-GCliE" target="_blank" rel="noopener noreferrer">
+              <img class="art-shot" src="/art-practice/installations/rising-1.jpg" alt="Rising — installation view with projected game interface" data-i18n-attr-alt="art.2.2.alt" loading="lazy" />
+            </a>
+            <a class="art-more" href="https://www.youtube.com/watch?v=yML0s-GCliE" target="_blank" rel="noopener noreferrer" data-i18n="art.2.2.cta">Watch video →</a>
+            <!-- TODO(Rising detail shots): add rising-2.jpg ... rising-5.jpg (2:3) under public/art-practice/installations/, then add an .art-entry-shots block here. -->
+          </div>
         </article>
 
         <article class="art-thread">
           <h2 class="art-thread-title" data-i18n="art.3.title">Selected Paintings</h2>
           <p class="art-thread-meta" data-i18n="art.3.meta">Visual Art · Watercolor · Abstract Expression</p>
           <p class="art-thread-desc" data-i18n="art.3.desc">A continuously updated painting gallery, organized by series rather than a simple pile of images.</p>
-          <div class="art-pile">
+          <div class="art-pile art-pile-paintings">
             <img src="/art-practice/paintings/painting-1.jpg" alt="Where Flowers Return in Dreams — Watercolor on Paper, 270 × 390 mm" loading="lazy" />
             <img src="/art-practice/paintings/painting-2.jpg" alt="Cold Weapons — Watercolor on Paper, 270 × 390 mm" loading="lazy" />
             <img src="/art-practice/paintings/painting-3.jpg" alt="Somewhere sometimes — Oil on Canvas, 120 × 60 cm" loading="lazy" />
             <img src="/art-practice/paintings/painting-4.jpg" alt="Afterglow — Oil on Canvas" loading="lazy" />
             <img src="/art-practice/paintings/painting-5.jpg" alt="Butterfly Dream — Painting" loading="lazy" />
+            <!-- 6th painting slot: /art-practice/paintings/painting-6.jpg -->
           </div>
         </article>
 
@@ -64,9 +78,17 @@ import ArtLightbox from "../components/ArtLightbox.astro";
           </div>
         </article>
         <article class="art-thread">
-          <h2 class="art-thread-title" data-i18n="art.5.title">Life Drawing</h2>
-          <img class="art-shot art-zoom art-thread-shot" src="/art-practice/life-drawing/life-drawing-1.jpg" alt="Life Drawing" data-i18n-attr-alt="art.5.alt" loading="lazy" tabindex="0" role="button" />
+          <h2 class="art-thread-title" data-i18n="art.5.title">Performance</h2>
+          <div class="art-pile art-pile-performance">
+            <img class="art-zoom" src="/art-practice/life-drawing/life-drawing-1.jpg" alt="Performance — pouring paint onto the floor canvas, audience watching" data-i18n-attr-alt="art.5.img1" loading="lazy" tabindex="0" role="button" />
+            <img class="art-zoom" src="/art-practice/life-drawing/life-drawing-2.jpg" alt="Performance — standing in front of the wall works, the floor canvas in the foreground" data-i18n-attr-alt="art.5.img2" loading="lazy" tabindex="0" role="button" />
+            <img class="art-zoom" src="/art-practice/life-drawing/life-drawing-3.jpg" alt="Performance — pressing paint into the floor canvas by hand" data-i18n-attr-alt="art.5.img3" loading="lazy" tabindex="0" role="button" />
+            <img class="art-zoom" src="/art-practice/life-drawing/life-drawing-4.jpg" alt="Performance — the room: sound desk, audience, and the canvas in progress" data-i18n-attr-alt="art.5.img4" loading="lazy" tabindex="0" role="button" />
+            <img class="art-zoom" src="/art-practice/life-drawing/life-drawing-5.jpg" alt="Performance — the floor canvas after the session" data-i18n-attr-alt="art.5.img5" loading="lazy" tabindex="0" role="button" />
+            <img class="art-zoom" src="/art-practice/life-drawing/life-drawing-6.jpg" alt="Performance — two people in front of the wall works" data-i18n-attr-alt="art.5.img6" loading="lazy" tabindex="0" role="button" />
+          </div>
         </article>
+
       </div>
     </section>
   </main>

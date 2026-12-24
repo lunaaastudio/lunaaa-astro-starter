@@ -1,0 +1,239 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="404 — Lost in the gallery · Luna Chen" description="This painting isn't hanging here. It might be in another room, or still drying in the studio.">
+  <main class="shell nf">
+    <section class="nf-stage">
+      <canvas class="nf-canvas" aria-hidden="true"></canvas>
+      <div class="nf-code" aria-hidden="true">404</div>
+      <div class="nf-inner">
+        <p class="nf-eyebrow" data-i18n="404.eyebrow">ERROR 404</p>
+        <h1 class="nf-title" data-i18n="404.title">Lost in the gallery</h1>
+        <p class="nf-desc" data-i18n="404.desc">This painting isn't hanging here. It might be in another room, or still drying in the studio.</p>
+        <p class="nf-hint" data-i18n="404.hint">Move your cursor — the lost frames won't sit still. Click one to scatter it.</p>
+        <div class="nf-links">
+          <a class="nf-link" href="/"><span data-i18n="404.home">Back to the studio</span></a>
+          <a class="nf-link" href="/art-practice"><span data-i18n="404.art">Art Practice</span></a>
+          <a class="nf-link" href="/about"><span data-i18n="404.about">About</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.querySelector(".nf-canvas");
+    if (canvas) {
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0;
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const PALETTE = ["#7c3aed", "#a78bfa", "#c4b5fd", "#f472b6", "#fbbf24", "#1c1230"];
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const frames = [];
+      const sparks = [];
+      const mouse = { x: -9999, y: -9999 };
+
+      function makeFrame() {
+        const fw = 64 + Math.random() * 96;
+        const fh = fw * (0.62 + Math.random() * 0.86);
+        const blocks = [];
+        const n = 3 + Math.floor(Math.random() * 4);
+        for (let i = 0; i < n; i++) {
+          blocks.push({
+            x: Math.random() * 0.78, y: Math.random() * 0.78,
+            w: 0.2 + Math.random() * 0.55, h: 0.18 + Math.random() * 0.5,
+            c: PALETTE[Math.floor(Math.random() * PALETTE.length)]
+          });
+        }
+        return {
+          x: Math.random() * Math.max(1, w - fw), y: Math.random() * Math.max(1, h - fh),
+          fw: fw, fh: fh,
+          rot: (Math.random() - 0.5) * 0.26, rotV: (Math.random() - 0.5) * 0.004,
+          vx: (Math.random() - 0.5) * 0.34, vy: (Math.random() - 0.5) * 0.26,
+          blocks: blocks, born: performance.now(), gone: 0
+        };
+      }
+      for (let i = 0; i < 7; i++) frames.push(makeFrame());
+
+      function spark(x, y, vx, vy, life, size) {
+        sparks.push({ x: x, y: y, vx: vx, vy: vy, life: life, max: life, size: size, h: 262 + Math.random() * 56 });
+      }
+      function burst(x, y) {
+        for (let i = 0; i < 24; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 1.2 + Math.random() * 3.8;
+          spark(x, y, Math.cos(a) * sp, Math.sin(a) * sp - 0.5, 30 + Math.random() * 26, 1.1 + Math.random() * 1.7);
+        }
+      }
+      function roundRect(c, x, y, ww, hh, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + ww, y, x + ww, y + hh, r);
+        c.arcTo(x + ww, y + hh, x, y + hh, r);
+        c.arcTo(x, y + hh, x, y, r);
+        c.arcTo(x, y, x + ww, y, r);
+        c.closePath();
+      }
+      function drawFrame(f) {
+        ctx.save();
+        ctx.translate(f.x + f.fw / 2, f.y + f.fh / 2);
+        ctx.rotate(f.rot);
+        ctx.translate(-f.fw / 2, -f.fh / 2);
+        ctx.globalAlpha = Math.min(1, (performance.now() - f.born) / 700);
+        ctx.fillStyle = "rgba(255,255,255,.92)";
+        ctx.shadowColor = "rgba(28,18,48,.16)";
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 6;
+        roundRect(ctx, 0, 0, f.fw, f.fh, 10);
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+        ctx.save();
+        roundRect(ctx, 0, 0, f.fw, f.fh, 10);
+        ctx.clip();
+        for (let i = 0; i < f.blocks.length; i++) {
+          const b = f.blocks[i];
+          ctx.globalAlpha = 0.45;
+          ctx.fillStyle = b.c;
+          ctx.fillRect(b.x * f.fw, b.y * f.fh, b.w * f.fw, b.h * f.fh);
+        }
+        ctx.restore();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = "rgba(28,18,48,.16)";
+        ctx.lineWidth = 1;
+        roundRect(ctx, 0.5, 0.5, f.fw - 1, f.fh - 1, 10);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(28,18,48,.4)";
+        ctx.fillRect(12, f.fh - 22, Math.min(72, f.fw - 24), 4);
+        ctx.restore();
+      }
+      function frameAt(x, y) {
+        for (let i = frames.length - 1; i >= 0; i--) {
+          const f = frames[i];
+          if (!f.gone && x >= f.x && x <= f.x + f.fw && y >= f.y && y <= f.y + f.fh) return f;
+        }
+        return null;
+      }
+
+      let last = performance.now();
+      function loop(now) {
+        const dt = Math.min(3, (now - last) / 16.67);
+        last = now;
+        ctx.clearRect(0, 0, w, h);
+        for (let i = frames.length - 1; i >= 0; i--) {
+          const f = frames[i];
+          if (f.gone) {
+            f.gone += dt;
+            if (f.gone > 70) { frames.splice(i, 1); frames.push(makeFrame()); }
+            continue;
+          }
+          f.vx += (Math.random() - 0.5) * 0.02;
+          f.vy += (Math.random() - 0.5) * 0.02;
+          f.vx *= 0.995; f.vy *= 0.995;
+          const dx = f.x + f.fw / 2 - mouse.x, dy = f.y + f.fh / 2 - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 190 && dist > 0.01) {
+            const push = (1 - dist / 190) * 0.6;
+            f.vx += (dx / dist) * push;
+            f.vy += (dy / dist) * push;
+          }
+          f.x += f.vx * dt; f.y += f.vy * dt;
+          f.rot += f.rotV * dt;
+          if (f.x < -f.fw) f.x = w;
+          if (f.x > w) f.x = -f.fw;
+          if (f.y < -f.fh) f.y = h;
+          if (f.y > h) f.y = -f.fh;
+          drawFrame(f);
+        }
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.vy += 0.05;
+          s.vx *= 0.96; s.vy *= 0.96;
+          s.x += s.vx; s.y += s.vy;
+          s.life--;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          const a = (s.life / s.max) * (s.life / s.max);
+          ctx.strokeStyle = "hsla(" + s.h + ",92%,62%," + a + ")";
+          ctx.lineWidth = s.size * (s.life / s.max) + 0.3;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(s.x - s.vx * 2, s.y - s.vy * 2);
+          ctx.lineTo(s.x, s.y);
+          ctx.stroke();
+        }
+        requestAnimationFrame(loop);
+      }
+
+      if (reduced) {
+        for (let i = 0; i < frames.length; i++) drawFrame(frames[i]);
+      } else {
+        requestAnimationFrame(loop);
+        window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+        window.addEventListener("click", (e) => {
+          const f = frameAt(e.clientX, e.clientY);
+          if (f) { f.gone = 1; burst(f.x + f.fw / 2, f.y + f.fh / 2); }
+        });
+      }
+    }
+  </script>
+
+  <style>
+    .nf-stage{
+      position:relative;isolation:isolate;min-height:calc(100vh - 150px);
+      display:grid;place-items:center;text-align:center;padding:70px 0 90px;overflow:hidden
+    }
+    .nf-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+    .nf-code{
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;
+      font-family:var(--display);font-style:italic;font-weight:600;
+      font-size:clamp(150px,30vw,420px);line-height:.9;letter-spacing:-.04em;
+      color:rgba(124,58,237,.1);white-space:nowrap;user-select:none;
+      animation:nfFloat 9s ease-in-out infinite
+    }
+    .nf-inner{position:relative;z-index:1;max-width:720px}
+    .nf-eyebrow{
+      font-size:11px;letter-spacing:.34em;color:var(--purple);margin:0 0 22px;text-transform:uppercase
+    }
+    .nf-title{
+      font-family:var(--serif);font-weight:600;letter-spacing:-.02em;
+      font-size:clamp(34px,5vw,62px);line-height:1.08;margin:0 0 18px;color:var(--ink)
+    }
+    .nf-desc{color:var(--muted);font-size:17px;line-height:1.75;margin:0 auto 14px;max-width:560px}
+    .nf-hint{
+      color:rgba(28,18,48,.42);font-size:12.5px;letter-spacing:.1em;margin:0 0 38px
+    }
+    .nf-links{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:center}
+    .nf-link{
+      font-size:12px;letter-spacing:.22em;color:var(--purple);display:inline-flex;align-items:center;gap:12px
+    }
+    .nf-link span{position:relative;padding-bottom:4px}
+    .nf-link span:after{
+      content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--purple);transition:right .25s ease
+    }
+    .nf-link:hover span:after{right:0}
+    @keyframes nfFloat{
+      0%,100%{transform:translate(-50%,-50%)}
+      50%{transform:translate(-50%,calc(-50% - 14px))}
+    }
+    @media (max-width:640px){
+      .nf-stage{min-height:calc(100vh - 120px);padding:52px 0 70px}
+      .nf-desc{font-size:16px}
+      .nf-links{gap:12px 24px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .nf-code{animation:none}
+    }
+  </style>
+</BaseLayout>
