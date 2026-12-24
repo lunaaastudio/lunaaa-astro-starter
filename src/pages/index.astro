@@ -20,6 +20,13 @@ import { blogPosts } from "../data/blog";
             <span data-i18n="skill.motion">Motion Design</span>
             <span data-i18n="skill.programming">Programming</span>
           </div>
+          <nav class="hero-jump">
+            <span class="hero-jump-label" data-i18n="jump.label">SECTIONS</span>
+            <a href="#work"><span>01</span><span data-i18n="sec.work">GAME PROJECTS</span></a>
+            <a href="#lab"><span>02</span><span data-i18n="sec.lab">AI LAB</span></a>
+            <a href="#library"><span>03</span><span data-i18n="sec.library">LIBRARY</span></a>
+            <a href="#blog"><span>04</span><span data-i18n="sec.blog">BLOG</span></a>
+          </nav>
         </div>
       </div>
       <div class="art-caption right" data-i18n-html="hero.captionRight">PLAY · THINK · CREATE</div>
@@ -28,6 +35,7 @@ import { blogPosts } from "../data/blog";
     <section id="work" class="section-block">
       <div class="section-head">
         <h2><span>01</span><span data-i18n="sec.work">GAME PROJECTS</span></h2>
+        <p class="section-note"><b>6</b> <span data-i18n="note.projects">PROJECTS</span></p>
       </div>
 
       <div class="card-grid">
@@ -84,13 +92,14 @@ import { blogPosts } from "../data/blog";
     <section id="lab" class="section-block">
       <div class="section-head">
         <h2><span>02</span><span data-i18n="sec.lab">AI LAB</span></h2>
+        <p class="section-note"><b>2</b> <span data-i18n="note.products">PRODUCTS</span></p>
       </div>
 
       <div class="card-grid">
         <article class="work-card">
           <a href="https://paigememo.online/" target="_blank" rel="noopener">
             <div class="thumb lab-paige" data-title="Project Paige"></div>
-            <div class="card-line"><h3 data-i18n="lab.1.title">Paige's Memo</h3><span>→</span></div>
+            <div class="card-line"><span>01</span><h3 data-i18n="lab.1.title">Paige's Memo</h3><span>→</span></div>
             <p class="card-meta">
               <span class="pill" data-i18n="lab.1.role">Product Design</span>
               <span class="meta">2026</span>
@@ -101,7 +110,7 @@ import { blogPosts } from "../data/blog";
         <article class="work-card">
           <a href="https://goobo.ai/" target="_blank" rel="noopener">
             <div class="thumb lab-goobo" data-title="Goobo — AI Ita Bag" data-i18n-attr-title="lab.goobo.title"></div>
-            <div class="card-line"><h3 data-i18n="lab.goobo.title">Goobo — AI Ita Bag</h3><span>→</span></div>
+            <div class="card-line"><span>02</span><h3 data-i18n="lab.goobo.title">Goobo — AI Ita Bag</h3><span>→</span></div>
             <p class="card-meta">
               <span class="pill" data-i18n="lab.goobo.role">Product Design</span>
               <span class="meta">2026</span>
@@ -114,6 +123,7 @@ import { blogPosts } from "../data/blog";
     <section id="library" class="section-block">
       <div class="section-head">
         <h2><span>03</span><span data-i18n="sec.library">LIBRARY</span></h2>
+        <p class="section-note"><b>10</b> <span data-i18n="note.books">BOOKS</span></p>
       </div>
 
       <div class="library-filters" role="group" aria-label="Filter books by tag">
@@ -234,6 +244,7 @@ import { blogPosts } from "../data/blog";
       <section id="blog" class="section-block">
         <div class="section-head">
           <h2><span>04</span><span data-i18n="sec.blog">BLOG</span></h2>
+          <p class="section-note"><b>{blogPosts.length}</b> <span data-i18n="note.posts">POSTS</span></p>
         </div>
 
         <div class="blog-list">
