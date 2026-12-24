@@ -647,6 +647,10 @@ html[lang=zh-CN] .bio{line-height:1.85}
 .art-pile-paintings{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
 .art-pile-paintings img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center;margin:0;border-radius:10px;border:1px solid var(--rule);background:var(--mist)}
 @media (max-width:640px){.art-pile-paintings{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+/* Performance — same equal-height treatment as Selected Paintings: uniform 3x2 grid, every photo fills an identical 4:5 box, overflow cropped (the three 3:2 landscape shots lose the most width). */
+.art-pile-performance{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.art-pile-performance img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center;margin:0;border-radius:10px;border:1px solid var(--rule);background:var(--mist)}
+@media (max-width:640px){.art-pile-performance{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 .art-gallery .art-shot{cursor:zoom-in}
 .lightbox{border:0;padding:0;margin:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;background:transparent}
 .lightbox::backdrop{background:rgba(28,18,48,.9)}
