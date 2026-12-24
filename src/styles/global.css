@@ -614,6 +614,7 @@ html[lang=zh-CN] .bio{line-height:1.85}
 .art-thread-title{font-family:var(--sans);font-size:19px;font-weight:700;letter-spacing:.01em;margin:0;color:var(--ink)}
 .art-thread-meta{margin-top:9px;font-size:14px;color:var(--muted);letter-spacing:.02em}
 .art-thread-desc{margin-top:10px;font-size:16px;line-height:1.75;color:rgba(28,18,48,.78);max-width:760px}
+.art-thread-shot{margin-top:16px;max-width:460px}
 .art-entry{margin-top:22px;max-width:760px}
 .art-entry-title{margin:0;font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
 .art-entry-prose{margin-top:8px}
