@@ -942,3 +942,40 @@ html[lang=zh-CN] .footer-top{letter-spacing:.08em}
 /* Rising — embedded video player (replaces the still + "Watch video" link) */
 .art-video{position:relative;margin-top:14px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:var(--mist)}
 .art-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+
+/* ============================================================
+   Hero · 技能标签 vs 区块跳转
+   两行原来都是药丸形，读起来都像能点。现在：标签 = 无边框灰字（不可点），
+   跳转链接 = 药丸 + 箭头 + 明确的 hover / focus。
+   ============================================================ */
+.hero-skills{gap:6px 22px}
+.hero-skills span{
+  padding:0;border:0;border-radius:0;background:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  font-size:12px;font-weight:500;letter-spacing:.1em;
+  color:rgba(28,18,48,.62);cursor:default;
+  text-shadow:0 1px 2px rgba(255,255,255,.85)
+}
+html[lang=zh-CN] .hero-skills span{letter-spacing:.05em}
+.hero-jump a{
+  border-color:rgba(124,58,237,.3);
+  background:rgba(255,255,255,.9);
+  box-shadow:0 1px 2px rgba(28,18,48,.06);
+  transition:color .2s ease,border-color .2s ease,background .2s ease,transform .2s ease,box-shadow .2s ease
+}
+.hero-jump a span:last-child::after{
+  content:"→";display:inline-block;margin-left:7px;
+  color:rgba(28,18,48,.4);
+  transition:transform .2s ease,color .2s ease
+}
+.hero-jump a:hover{
+  color:var(--purple);border-color:rgba(124,58,237,.6);background:#fff;
+  transform:translateY(-1px);box-shadow:0 6px 16px rgba(124,58,237,.16)
+}
+.hero-jump a:hover span:last-child::after{transform:translateX(3px);color:var(--purple)}
+.hero-jump a:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+@media (min-width:641px) and (max-width:760px){.hero-skills span{font-size:11px}}
+@media (max-width:400px){.hero-skills span{font-size:11px}}
+@media (hover:none),(pointer:coarse){
+  .hero-jump a:hover{transform:none;box-shadow:0 1px 2px rgba(28,18,48,.06)}
+}
