@@ -1,0 +1,18 @@
+/* Fonts are loaded from the document head (see BaseLayout.astro) so the
+   stylesheet and the webfont requests run in parallel instead of the @import
+   chain serialising them. */
+
+:root{
+  --bg:#faf8ff;
+  --ink:#1c1230;
+  --purple:#7c3aed;
+  --lilac:#a78bfa;
+  --mist:#ede9fe;
+  --muted:rgba(28,18,48,.7);
+  --rule:rgba(28,18,48,.14);
+  --serif:"Geist","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+  --sans:"Geist","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+  --display:"Playfair Display","Noto Sans SC",Georgia,serif;
+}
+
+*{box-sizing:border-box}

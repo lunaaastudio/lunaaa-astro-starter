@@ -1,16 +1,45 @@
 ---
+import { nav } from "../data/site";
+
 const path = Astro.url.pathname;
-const isCurrent = (href) => (href === "/" ? path === "/" : path.startsWith(href));
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 ---
+
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="/"><svg class="brand-guitar" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><g transform="rotate(-38 32 32)"><g fill="currentColor"><rect x="26.5" y="3.5" width="11" height="8" rx="2"/><rect x="29" y="10" width="6" height="22"/><path d="M32 29c-7.5 0-12.5 4.6-12.5 10.2 0 2.8 1.1 5.2 3 6.8-4.6 2.2-7.2 6.6-6.2 11.6C17.3 63.2 23.8 65 32 65s14.7-1.8 15.7-7.4c1-5-1.6-9.4-6.2-11.6 1.9-1.6 3-4 3-6.8C44.5 33.6 39.5 29 32 29z"/></g><circle cx="32" cy="39.5" r="4.6" fill="var(--bg)"/><rect x="27" y="54" width="10" height="2.2" rx="1" fill="var(--bg)"/></g></svg>LUNAAASTUDIO</a>
+    <a class="brand" href="/"
+      ><svg
+        class="brand-guitar"
+        viewBox="0 0 64 64"
+        width="24"
+        height="24"
+        aria-hidden="true"
+        ><g transform="rotate(-38 32 32)"
+          ><g fill="currentColor"
+            ><rect x="26.5" y="3.5" width="11" height="8" rx="2"></rect
+            ><rect x="29" y="10" width="6" height="22"></rect
+            ><path
+              d="M32 29c-7.5 0-12.5 4.6-12.5 10.2 0 2.8 1.1 5.2 3 6.8-4.6 2.2-7.2 6.6-6.2 11.6C17.3 63.2 23.8 65 32 65s14.7-1.8 15.7-7.4c1-5-1.6-9.4-6.2-11.6 1.9-1.6 3-4 3-6.8C44.5 33.6 39.5 29 32 29z"
+            ></path
+          ></g
+          ><circle cx="32" cy="39.5" r="4.6" fill="var(--bg)"></circle
+          ><rect x="27" y="54" width="10" height="2.2" rx="1" fill="var(--bg)"></rect
+        ></g
+      ></svg
+      >LUNAAASTUDIO</a
+    >
     <nav aria-label="Primary">
-      <a href="/" aria-current={isCurrent("/") ? "page" : undefined} data-i18n="nav.home">Home</a>
-      <a href="/art-practice" aria-current={isCurrent("/art-practice") ? "page" : undefined} data-i18n="nav.art">Art Practice</a>
-      <a href="/exhibitions-events" aria-current={isCurrent("/exhibitions-events") ? "page" : undefined} data-i18n="nav.gamefair">Exhibitions &amp; Events</a>
-      <a href="/calendar" aria-current={isCurrent("/calendar") ? "page" : undefined} data-i18n="nav.calendar">Calendar</a>
-      <a href="/about" aria-current={isCurrent("/about") ? "page" : undefined} data-i18n="nav.about">About</a>
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isCurrent(item.href) ? "page" : undefined}
+            data-i18n={item.labelKey}
+          >
+            {item.label}
+          </a>
+        ))
+      }
       <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">中文</button>
     </nav>
   </div>

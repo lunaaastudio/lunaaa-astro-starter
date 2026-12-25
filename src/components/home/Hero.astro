@@ -1,0 +1,25 @@
+---
+import { en } from "../../i18n";
+import { skills } from "../../data/site";
+---
+
+<section class="hero hero-full" style="background-image:url('/hero-art.jpg?v=4')">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1 data-i18n="hero.title">{en["hero.title"]}</h1>
+      <p class="hero-position" data-i18n="hero.position">{en["hero.position"]}</p>
+      <p class="lede" data-i18n="hero.lede">{en["hero.lede"]}</p>
+      <div class="hero-skills">
+        {skills.map((skill) => <span data-i18n={skill.labelKey}>{skill.label}</span>)}
+      </div>
+      <nav class="hero-jump">
+        <span class="hero-jump-label" data-i18n="jump.label">{en["jump.label"]}</span>
+        <a href="#work"><span>01</span><span data-i18n="sec.work">{en["sec.work"]}</span></a>
+        <a href="#lab"><span>02</span><span data-i18n="sec.lab">{en["sec.lab"]}</span></a>
+        <a href="#library"><span>03</span><span data-i18n="sec.library">{en["sec.library"]}</span></a>
+        <a href="#blog"><span>04</span><span data-i18n="sec.blog">{en["sec.blog"]}</span></a>
+      </nav>
+    </div>
+  </div>
+  <div class="art-caption right" data-i18n-html="hero.captionRight">{en["hero.captionRight"]}</div>
+</section>

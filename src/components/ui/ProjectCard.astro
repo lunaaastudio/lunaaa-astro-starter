@@ -1,0 +1,31 @@
+---
+import { en } from "../../i18n";
+import type { Project } from "../../data/projects";
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const position = String(index + 1).padStart(2, "0");
+---
+
+<article class="work-card">
+  <a href={project.href} target="_blank" rel="noopener">
+    <div
+      class={`thumb ${project.variant}`}
+      data-title={en[project.titleKey]}
+      data-i18n-attr-title={project.titleKey}
+      style={`background-image:url('${project.image}')`}
+    >
+    </div>
+    <div class="card-line">
+      <span>{position}</span><h3 data-i18n={project.titleKey}>{en[project.titleKey]}</h3><span>→</span>
+    </div>
+    <p class="card-meta">
+      <span class="pill" data-i18n={project.roleKey}>{en[project.roleKey]}</span>
+      <span class="meta" data-i18n={project.metaKey}>{en[project.metaKey]}</span>
+    </p>
+  </a>
+</article>

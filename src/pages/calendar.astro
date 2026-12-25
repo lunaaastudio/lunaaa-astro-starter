@@ -1,155 +1,60 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { calendarEvents } from "../data/calendar";
+import { en } from "../i18n";
 ---
-<BaseLayout title="Calendar — Luna Chen">
+
+<BaseLayout title="Calendar">
   <main class="shell">
     <section class="calendar-page">
-      <p class="eyebrow" data-i18n="cal.eyebrow">CALENDAR</p>
-      <h1 data-i18n="cal.title">Events, talks & conferences I'm attending.</h1>
-      <p class="cal-lede" data-i18n="cal.lede">A running log of where I've been and where I'm heading next.</p>
+      <p class="eyebrow" data-i18n="cal.eyebrow">{en["cal.eyebrow"]}</p>
+      <h1 data-i18n="cal.title">{en["cal.title"]}</h1>
+      <p class="cal-lede" data-i18n="cal.lede">{en["cal.lede"]}</p>
 
       <div class="cal-list">
-
-        <!-- Newest first -->
-        <article class="cal-item">
-          <a class="cal-thumb" href="https://modelscope.cn/DevCon2026" target="_blank" rel="noopener">
-            <img src="/calendar/calendar-modelscope-devcon.jpg?v=3" alt="ModelScope DevCon 2026" loading="lazy" />
-          </a>
-          <div class="cal-body">
-            <div class="cal-top">
-              <span class="cal-when">
-                <span class="cal-month" data-i18n="cal.msdev.month">DEC</span>
-                <span class="cal-day">12</span>
-                <span class="cal-year">2026</span>
-              </span>
-              <span class="cal-badge is-done" data-i18n="cal.attended">ATTENDED</span>
-            </div>
-            <h2 class="cal-name" data-i18n="cal.msdev.name">ModelScope DevCon 2026</h2>
-            <p class="cal-place" data-i18n="cal.msdev.place">West Bund Art Center · Shanghai, China</p>
-            <p class="cal-desc" data-i18n="cal.msdev.desc">ModelScope's annual developer conference — global AI teams and open-source creators on foundation models, AI infra, multimodal generation and production AI, plus hands-on workshops and an open mic.</p>
-            <a class="cal-visit" href="https://modelscope.cn/DevCon2026" target="_blank" rel="noopener" data-i18n="cal.visit">Official site ↗</a>
-          </div>
-        </article>
-
-        <article class="cal-item">
-          <a class="cal-thumb" href="https://www.zhihu.com/question/2109322627072222652" target="_blank" rel="noopener">
-            <img src="/calendar/calendar-zhihu-masterclass.jpg?v=2" alt="Game Makers Masterclass" loading="lazy" />
-          </a>
-          <div class="cal-body">
-            <div class="cal-top">
-              <span class="cal-when">
-                <span class="cal-month" data-i18n="cal.zmaster.month">DEC</span>
-                <span class="cal-day">4</span>
-                <span class="cal-year">2026</span>
-              </span>
-              <span class="cal-badge is-done" data-i18n="cal.attended">ATTENDED</span>
-            </div>
-            <h2 class="cal-name" data-i18n="cal.zmaster.name">Game Makers Masterclass — Zhihu Games × BGM</h2>
-            <p class="cal-place" data-i18n="cal.zmaster.place">Beijing, China</p>
-            <p class="cal-desc" data-i18n="cal.zmaster.desc">Zhihu Games and BGM Game Show brought legendary creators on stage — James Ohlen (Baldur's Gate), Maciej Sułecki (This War of Mine / Frostpunk) and Jeff Kaplan (Overwatch) — sharing craft, storytelling and the future of game development.</p>
-            <a class="cal-visit" href="https://www.zhihu.com/question/2109322627072222652" target="_blank" rel="noopener" data-i18n="cal.visit">Official site ↗</a>
-          </div>
-        </article>
-
-        <article class="cal-item">
-          <a class="cal-thumb" href="https://www.taptap.cn/topic/54509207" target="_blank" rel="noopener">
-            <img src="/calendar/calendar-taptap-spotlight.jpg?v=1" alt="TapTap Spotlight Game Day" loading="lazy" />
-          </a>
-          <div class="cal-body">
-            <div class="cal-top">
-              <span class="cal-when">
-                <span class="cal-month" data-i18n="cal.taptap.month">NOV</span>
-                <span class="cal-day">18</span>
-                <span class="cal-year">2026</span>
-              </span>
-              <span class="cal-badges"><span class="cal-badge is-speaker" data-i18n="cal.speaker">SPEAKER</span></span>
-            </div>
-            <h2 class="cal-name" data-i18n="cal.taptap.name">TapTap Spotlight Game Day</h2>
-            <p class="cal-place" data-i18n="cal.taptap.place">Jingyu Zhigu Building · Hangzhou, China</p>
-            <p class="cal-desc" data-i18n="cal.taptap.desc">TapTap's offline gathering for independent game developers — indie game roadshows, a playable demo marketplace and a roundtable on what publishers and investors are looking for, connecting creators with platform, funding and industry resources.</p>
-            <a class="cal-visit" href="https://www.taptap.cn/topic/54509207" target="_blank" rel="noopener" data-i18n="cal.visit">Official site ↗</a>
-          </div>
-        </article>
-
-        <article class="cal-item">
-          <a class="cal-thumb" href="https://www.unrealengine.com/unreal-fest" target="_blank" rel="noopener">
-            <img src="/calendar/calendar-unreal-fest.jpg?v=2" alt="Unreal Fest Shanghai" loading="lazy" />
-          </a>
-          <div class="cal-body">
-            <div class="cal-top">
-              <span class="cal-when">
-                <span class="cal-month" data-i18n="cal.ufest.month">OCT</span>
-                <span class="cal-day">22–23</span>
-                <span class="cal-year">2026</span>
-              </span>
-              <span class="cal-badge is-done" data-i18n="cal.attended">ATTENDED</span>
-            </div>
-            <h2 class="cal-name" data-i18n="cal.ufest.name">Unreal Fest Shanghai</h2>
-            <p class="cal-place" data-i18n="cal.ufest.place">Shanghai Tower · Shanghai, China</p>
-            <p class="cal-desc" data-i18n="cal.ufest.desc">Epic Games' flagship Unreal Engine community event — sessions, tech deep-dives, and the latest on UE across games, film & real-time.</p>
-            <a class="cal-visit" href="https://www.unrealengine.com/unreal-fest" target="_blank" rel="noopener" data-i18n="cal.visit">Official site ↗</a>
-          </div>
-        </article>
-        <article class="cal-item">
-          <a class="cal-thumb" href="https://awscommunity.cn/" target="_blank" rel="noopener">
-            <img src="/calendar/calendar-aws-day.jpg?v=2" alt="AWS User Group Community Day" loading="lazy" />
-          </a>
-          <div class="cal-body">
-            <div class="cal-top">
-              <span class="cal-when">
-                <span class="cal-month" data-i18n="cal.aws.month">OCT</span>
-                <span class="cal-day">17</span>
-                <span class="cal-year">2026</span>
-              </span>
-              <span class="cal-badge is-done" data-i18n="cal.attended">ATTENDED</span>
-            </div>
-            <h2 class="cal-name" data-i18n="cal.aws.name">AWS User Group Community Day</h2>
-            <p class="cal-place" data-i18n="cal.aws.place">Shenzhen · Guangdong, China</p>
-            <p class="cal-desc" data-i18n="cal.aws.desc">A community-led conference by the AWS User Group — technical talks, hands-on workshops and peer-to-peer learning across cloud, AI/ML & architecture.</p>
-            <a class="cal-visit" href="https://awscommunity.cn/" target="_blank" rel="noopener" data-i18n="cal.visit">Official site ↗</a>
-          </div>
-        </article>
-
-        <article class="cal-item">
-          <a class="cal-thumb" href="https://yunqi.aliyun.com/" target="_blank" rel="noopener">
-            <img src="/calendar/calendar-yunqi.jpg?v=2" alt="Apsara Conference" loading="lazy" />
-          </a>
-          <div class="cal-body">
-            <div class="cal-top">
-              <span class="cal-when">
-                <span class="cal-month" data-i18n="cal.apsara.month">SEP</span>
-                <span class="cal-day">22–24</span>
-                <span class="cal-year">2026</span>
-              </span>
-              <span class="cal-badge is-done" data-i18n="cal.attended">ATTENDED</span>
-            </div>
-            <h2 class="cal-name" data-i18n="cal.apsara.name">Apsara Conference — Alibaba Cloud Global Summit 2026</h2>
-            <p class="cal-place" data-i18n="cal.apsara.place">Hangzhou International Expo Center · Hangzhou, China</p>
-            <p class="cal-desc" data-i18n="cal.apsara.desc">Alibaba Cloud's annual AI & cloud summit — theme "Intelligence Goes Beyond", Agent Native experience, 120+ sessions across AI, compute & digital industry.</p>
-            <a class="cal-visit" href="https://yunqi.aliyun.com/" target="_blank" rel="noopener" data-i18n="cal.visit">Official site ↗</a>
-          </div>
-        </article>
-
-        <article class="cal-item">
-          <a class="cal-thumb" href="https://worldaic.com.cn/" target="_blank" rel="noopener">
-            <img src="/calendar/calendar-waic.jpg?v=2" alt="WAIC" loading="lazy" />
-          </a>
-          <div class="cal-body">
-            <div class="cal-top">
-              <span class="cal-when">
-                <span class="cal-month" data-i18n="cal.waic.month">JUL</span>
-                <span class="cal-day">17–20</span>
-                <span class="cal-year">2026</span>
-              </span>
-              <span class="cal-badge is-done" data-i18n="cal.attended">ATTENDED</span>
-            </div>
-            <h2 class="cal-name" data-i18n="cal.waic.name">WAIC — World Artificial Intelligence Conference</h2>
-            <p class="cal-place" data-i18n="cal.waic.place">Expo / Zhangjiang / West Bund · Shanghai, China</p>
-            <p class="cal-desc" data-i18n="cal.waic.desc">The global AI summit — theme "Intelligent Companions, Creating the Future Together", four days across three venues, 150+ forums and a world-class exhibition.</p>
-            <a class="cal-visit" href="https://worldaic.com.cn/" target="_blank" rel="noopener" data-i18n="cal.visit">Official site ↗</a>
-          </div>
-        </article>
-
+        {
+          calendarEvents.map((event) => (
+            <article class="cal-item">
+              <a class="cal-thumb" href={event.href} target="_blank" rel="noopener">
+                <img src={event.image} alt={event.alt} loading="lazy" />
+              </a>
+              <div class="cal-body">
+                <div class="cal-top">
+                  <span class="cal-when">
+                    <span class="cal-month" data-i18n={event.monthKey}>
+                      {en[event.monthKey]}
+                    </span>
+                    <span class="cal-day">{event.day}</span>
+                    <span class="cal-year">{event.year}</span>
+                  </span>
+                  {event.badge.wrapped ? (
+                    <span class="cal-badges">
+                      <span class={`cal-badge ${event.badge.variant}`} data-i18n={event.badge.key}>
+                        {event.badge.label}
+                      </span>
+                    </span>
+                  ) : (
+                    <span class={`cal-badge ${event.badge.variant}`} data-i18n={event.badge.key}>
+                      {event.badge.label}
+                    </span>
+                  )}
+                </div>
+                <h2 class="cal-name" data-i18n={event.nameKey}>
+                  {en[event.nameKey]}
+                </h2>
+                <p class="cal-place" data-i18n={event.placeKey}>
+                  {en[event.placeKey]}
+                </p>
+                <p class="cal-desc" data-i18n={event.descKey}>
+                  {en[event.descKey]}
+                </p>
+                <a class="cal-visit" href={event.href} target="_blank" rel="noopener" data-i18n="cal.visit">
+                  {en["cal.visit"]}
+                </a>
+              </div>
+            </article>
+          ))
+        }
       </div>
     </section>
   </main>

@@ -1,0 +1,25 @@
+---
+import { en } from "../../i18n";
+import type { AiLabEntry } from "../../data/aiLab";
+
+interface Props {
+  entry: AiLabEntry;
+  index: number;
+}
+
+const { entry, index } = Astro.props;
+const position = String(index + 1).padStart(2, "0");
+---
+
+<article class="work-card">
+  <a href={entry.href} target="_blank" rel="noopener">
+    <div class={`thumb ${entry.variant}`} data-title={en[entry.titleKey]} data-i18n-attr-title={entry.titleKey}></div>
+    <div class="card-line">
+      <span>{position}</span><h3 data-i18n={entry.titleKey}>{en[entry.titleKey]}</h3><span>→</span>
+    </div>
+    <p class="card-meta">
+      <span class="pill" data-i18n={entry.roleKey}>{en[entry.roleKey]}</span>
+      <span class="meta">{entry.year}</span>
+    </p>
+  </a>
+</article>

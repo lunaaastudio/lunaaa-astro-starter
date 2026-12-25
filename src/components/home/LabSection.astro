@@ -1,0 +1,13 @@
+---
+import SectionHead from "../ui/SectionHead.astro";
+import AiLabCard from "../ui/AiLabCard.astro";
+import { aiLab } from "../../data/aiLab";
+---
+
+<section id="lab" class="section-block">
+  <SectionHead index="02" titleKey="sec.lab" count={aiLab.length} countKey="note.products" />
+
+  <div class="card-grid">
+    {aiLab.map((entry, index) => <AiLabCard entry={entry} index={index} />)}
+  </div>
+</section>

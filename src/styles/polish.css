@@ -1,0 +1,42 @@
+/* ---- polish ---- */
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--mist);color:var(--ink)}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px;border-radius:2px}
+
+/* ---- Chinese readability ---- */
+html[lang=zh-CN] .hero h1,html[lang=zh-CN] .about-page h1,html[lang=zh-CN] .hero-full h1{line-height:1.18;letter-spacing:0}
+html[lang=zh-CN] .lede{line-height:1.75}
+html[lang=zh-CN] .hero-full .lede{line-height:1.85}
+html[lang=zh-CN] .eyebrow,html[lang=zh-CN] .text-link{letter-spacing:.12em}
+html[lang=zh-CN] .filter-btn,html[lang=zh-CN] .tag{letter-spacing:.06em}
+html[lang=zh-CN] .art-caption{letter-spacing:.16em}
+html[lang=zh-CN] .bio{line-height:1.85}
+
+/* sticky frosted header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,248,255,.82);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(28,18,48,.06)
+}
+
+/* card micro-interactions */
+.work-card{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.work-card:hover{transform:translateY(-4px)}
+.card-line span:last-child{transition:transform .25s ease,color .25s ease}
+.work-card:hover .card-line span:last-child{transform:translateX(4px);color:var(--purple)}
+
+/* hero entrance */
+.hero-full .hero-copy{animation:heroIn .9s cubic-bezier(.22,1,.36,1) both}
+.hero-full .art-caption{animation:fadeIn 1.2s .4s ease both}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* scroll reveal — gated on html.js so the content stays visible when
+   JavaScript is unavailable, and never flashes before the observer runs */
+html.js :is(.section-head,.card-grid,.library-filters,.skill-list){opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+html.js :is(.section-head,.card-grid,.library-filters,.skill-list).is-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html.js :is(.section-head,.card-grid,.library-filters,.skill-list){opacity:1;transform:none;transition:none}
+  .hero-full .hero-copy,.hero-full .art-caption{animation:none}
+}

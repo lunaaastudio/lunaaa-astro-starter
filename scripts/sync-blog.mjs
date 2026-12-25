@@ -1,90 +1,96 @@
 #!/usr/bin/env node
-// sync-blog.mjs — regenerate src/data/blog.ts from published posts.
+// sync-blog.mjs — regenerate the blog collection from published posts.
 //
 // Input: JSON array of posts on stdin (or a file path as argv[2]).
-//   Each post: { title, excerpt, content, slug, published, created_at }
-// Only posts with `published === true` are included, newest first.
+//   Each post: { title, excerpt, content, slug, published, created_at, cover_image }
+// Only posts with published !== false are included, newest first.
 //
-// Output: rewrites src/data/blog.ts (a typed TS module) with the posts.
+// Output: one Markdown file per published post under src/content/blog/, with
+//         YAML frontmatter matching the schema in src/content.config.ts.
+//         Base64 cover and inline images are written to public/blog-covers and
+//         public/blog-images, and the data URLs are replaced with static paths.
+//
 // This is the bridge between the WorkBuddy cloud DB ("官网博客" app) and the
-// static Astro homepage. After running, commit + push to GitHub so Cloudflare
-// Pages rebuilds lunaaastudio.com.
+// static Astro site. After running, commit + push so the deploy pipeline
+// rebuilds lunaaastudio.com.
 //
 // Usage:
 //   node scripts/sync-blog.mjs < posts.json
 //   node scripts/sync-blog.mjs posts.json
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
-const OUT = join(ROOT, "src", "data", "blog.ts");
+const OUT_DIR = join(ROOT, "src", "content", "blog");
 const COVER_DIR = join(ROOT, "public", "blog-covers");
 const IMG_DIR = join(ROOT, "public", "blog-images");
 
-// 把 base64 data URL 解码存成静态文件，返回路径引用（/blog-covers/<slug>.<ext>）。
-// 普通 URL 原样返回；空值返回 ""。
-function persistCover(slug, cover) {
-  if (!cover) return "";
-  if (!String(cover).startsWith("data:")) return cover; // 已是普通 URL
-  const m = String(cover).match(/^data:image\/(png|jpeg|jpg|gif|webp);base64,(.+)$/s);
-  if (!m) return cover; // 无法识别的 data URL，原样保留
-  const ext = m[1] === "jpeg" ? "jpg" : m[1];
-  const filename = `${slug}.${ext}`;
-  const buf = Buffer.from(m[2], "base64");
-  mkdirSync(COVER_DIR, { recursive: true });
-  writeFileSync(join(COVER_DIR, filename), buf);
-  return `/blog-covers/${filename}`;
+/** Serialize a value as a YAML double-quoted scalar. */
+function yamlString(value) {
+  return JSON.stringify(String(value ?? ""));
 }
 
-// 清空旧的封面目录，避免残留已删除文章的图片
-if (existsSync(COVER_DIR)) rmSync(COVER_DIR, { recursive: true, force: true });
-if (existsSync(IMG_DIR)) rmSync(IMG_DIR, { recursive: true, force: true });
+/** Decode a base64 data URL into a static file, returning its public path. */
+function persistImage(dataUrl, dir, filename) {
+  const match = String(dataUrl).match(/^data:image\/(png|jpeg|jpg|gif|webp);base64,(.+)$/s);
+  if (!match) return dataUrl;
+  const ext = match[1] === "jpeg" ? "jpg" : match[1];
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, filename + "." + ext), Buffer.from(match[2], "base64"));
+  return "/" + dir.split(/[\\/]/).pop() + "/" + filename + "." + ext;
+}
 
-// 扫描正文 content 里的 data URL 图片（形如 ![alt](data:image/...;base64,...) 或裸 data URL），
-// 解码落盘到 public/blog-images/<slug>-<n>.<ext>，并把原 data URL 替换成静态路径。
+/** The cover for a post: a data URL is written to disk, a URL is kept as-is. */
+function persistCover(slug, cover) {
+  if (!cover) return "";
+  if (!String(cover).startsWith("data:")) return cover;
+  return persistImage(cover, COVER_DIR, slug);
+}
+
+/**
+ * Replace base64 images inside the body with static files under
+ * public/blog-images/<slug>-<n>.<ext>.
+ */
 function persistInlineImages(slug, content) {
   if (!content) return content;
   let n = 0;
-  // 匹配 markdown 图片语法里的 data URL：![alt](data:...)
-  const reMd = /(!\[[^\]]*\]\()data:(image\/(?:png|jpeg|jpg|gif|webp));base64,([A-Za-z0-9+/=]+)(\))/g;
-  content = content.replace(reMd, (m, pre, mime, b64, post) => {
+  const asDataUrl = (value) => String(value).match(/^data:(image\/(?:png|jpeg|jpg|gif|webp));base64,([A-Za-z0-9+/=]+)/);
+
+  // Markdown image syntax: ![alt](data:image/...)
+  content = content.replace(/(!\[[^\]]*\]\()data:(image\/(?:png|jpeg|jpg|gif|webp));base64,([A-Za-z0-9+/=]+)(\))/g, (match, pre, mime, base64, post) => {
     n += 1;
     const ext = mime === "jpeg" ? "jpg" : mime;
-    const filename = `${slug}-${n}.${ext}`;
+    const filename = slug + "-" + n + "." + ext;
     mkdirSync(IMG_DIR, { recursive: true });
-    writeFileSync(join(IMG_DIR, filename), Buffer.from(b64, "base64"));
-    return `${pre}/blog-images/${filename}${post}`;
+    writeFileSync(join(IMG_DIR, filename), Buffer.from(base64, "base64"));
+    return pre + "/blog-images/" + filename + post;
   });
-  // 匹配裸 data URL（非 markdown 包裹）
-  const reRaw = /data:(image\/(?:png|jpeg|jpg|gif|webp));base64,([A-Za-z0-9+/=]+)/g;
-  content = content.replace(reRaw, (m, mime, b64) => {
+
+  // Bare data URLs outside markdown syntax.
+  content = content.replace(/data:(image\/(?:png|jpeg|jpg|gif|webp));base64,([A-Za-z0-9+/=]+)/g, (match, mime, base64) => {
+    if (asDataUrl(match)) return match;
     n += 1;
     const ext = mime === "jpeg" ? "jpg" : mime;
-    const filename = `${slug}-${n}.${ext}`;
+    const filename = slug + "-" + n + "." + ext;
     mkdirSync(IMG_DIR, { recursive: true });
-    writeFileSync(join(IMG_DIR, filename), Buffer.from(b64, "base64"));
-    return `/blog-images/${filename}`;
+    writeFileSync(join(IMG_DIR, filename), Buffer.from(base64, "base64"));
+    return "/blog-images/" + filename;
   });
+
   return content;
 }
 
 function readPosts() {
-  let raw;
-  if (process.argv[2]) {
-    raw = readFileSync(process.argv[2], "utf8");
-  } else {
-    raw = readFileSync(0, "utf8");
-  }
+  const raw = process.argv[2] ? readFileSync(process.argv[2], "utf8") : readFileSync(0, "utf8");
   const data = JSON.parse(raw);
-  const arr = Array.isArray(data) ? data : (data.data || data.rows || []);
-  return arr;
+  return Array.isArray(data) ? data : data.data || data.rows || [];
 }
 
-function slugify(s) {
-  return String(s || "")
+function slugify(value) {
+  return String(value || "")
     .toLowerCase()
     .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "-")
     .replace(/^-+|-+$/g, "")
@@ -93,72 +99,57 @@ function slugify(s) {
 
 function dateLabel(iso) {
   if (!iso) return "";
-  const d = new Date(iso);
-  if (isNaN(d)) return "";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  return `${String(d.getDate()).padStart(2, "0")} ${months[d.getMonth()]} ${d.getFullYear()}`;
-}
-
-function esc(s) {
-  return String(s ?? "")
-    .replace(/\\/g, "\\\\")
-    .replace(/"/g, '\\"')
-    .replace(/\n/g, "\\n")
-    .replace(/\r/g, "");
+  return String(date.getDate()).padStart(2, "0") + " " + months[date.getMonth()] + " " + date.getFullYear();
 }
 
 const posts = readPosts()
-  .filter((p) => p.published !== false)
+  .filter((post) => post.published !== false)
   .sort((a, b) => new Date(b.created_at || b.date) - new Date(a.created_at || a.date))
-  .map((p) => {
-    const slug = p.slug || slugify(p.title);
+  .map((post) => {
+    const slug = post.slug || slugify(post.title);
     return {
       slug,
-      title: p.title || "Untitled",
-      excerpt: p.excerpt || "",
-      content: persistInlineImages(slug, p.content || ""),
-      coverImage: persistCover(slug, p.cover_image || ""),
-      date: (p.created_at || p.date || "").slice(0, 10),
-      dateLabel: dateLabel(p.created_at || p.date),
+      title: post.title || "Untitled",
+      excerpt: post.excerpt || "",
+      content: persistInlineImages(slug, post.content || ""),
+      coverImage: persistCover(slug, post.cover_image || ""),
+      date: String(post.created_at || post.date || "").slice(0, 10),
+      dateLabel: dateLabel(post.created_at || post.date),
     };
   });
 
-const lines = posts.map(
-  (p) => `  {
-    slug: "${esc(p.slug)}",
-    title: "${esc(p.title)}",
-    excerpt: "${esc(p.excerpt)}",
-    content: "${esc(p.content)}",
-    coverImage: "${esc(p.coverImage)}",
-    date: "${esc(p.date)}",
-    dateLabel: "${esc(p.dateLabel)}",
-  },`
-);
+mkdirSync(OUT_DIR, { recursive: true });
 
-const out = `// Blog posts — single source of truth for the BLOG section on the homepage.
-//
-// This file is generated by \`scripts/sync-blog.mjs\`, which pulls the latest
-// published posts from the WorkBuddy cloud database ("官网博客" app) and rewrites
-// this array. Do not hand-edit; edit posts via the admin panel
-// (https://lunaaa-blog.app.workbuddy.host/) and re-run the sync.
-//
-// Each entry maps to one blog card. \`title\`/\`excerpt\`/\`content\` are plain
-// text; \`content\` is markdown rendered on the article page.
+const written = new Set();
+for (const post of posts) {
+  written.add(post.slug + ".md");
+  const frontmatter = [
+    "---",
+    "title: " + yamlString(post.title),
+    "excerpt: " + yamlString(post.excerpt),
+    "date: " + yamlString(post.date),
+    post.coverImage ? "coverImage: " + yamlString(post.coverImage) : null,
+    "published: true",
+    post.dateLabel ? "dateLabel: " + yamlString(post.dateLabel) : null,
+    "---",
+  ]
+    .filter(Boolean)
+    .join("\n");
 
-export interface BlogPost {
-  slug: string;
-  title: string;
-  excerpt: string;
-  content: string; // markdown body
-  coverImage: string; // cover image path (e.g. "/blog-covers/x.jpg") or URL
-  date: string; // ISO date, e.g. "2026-09-01"
-  dateLabel: string; // display label, e.g. "01 Sep 2026"
+  writeFileSync(join(OUT_DIR, post.slug + ".md"), frontmatter + "\n\n" + post.content.trim() + "\n", "utf8");
 }
 
-export const blogPosts: BlogPost[] = [
-${lines.join("\n")}
-];
-`;
+// Drop posts that are no longer published.
+if (existsSync(OUT_DIR)) {
+  for (const file of readdirSync(OUT_DIR)) {
+    if (file.endsWith(".md") && !written.has(file)) {
+      rmSync(join(OUT_DIR, file), { force: true });
+      console.log("Removed stale post: " + file);
+    }
+  }
+}
 
-writeFileSync(OUT, out, "utf8");
-console.log(`Wrote ${posts.length} post(s) to ${OUT}`);
+console.log("Wrote " + posts.length + " post(s) to " + OUT_DIR);

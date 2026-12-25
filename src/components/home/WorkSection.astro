@@ -1,0 +1,13 @@
+---
+import SectionHead from "../ui/SectionHead.astro";
+import ProjectCard from "../ui/ProjectCard.astro";
+import { projects } from "../../data/projects";
+---
+
+<section id="work" class="section-block">
+  <SectionHead index="01" titleKey="sec.work" count={projects.length} countKey="note.projects" />
+
+  <div class="card-grid">
+    {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+  </div>
+</section>

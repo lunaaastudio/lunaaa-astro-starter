@@ -1,25 +1,101 @@
-# LUNAAA Astro Starter
+# LUNAAASTUDIO — Luna Chen
 
-A working Astro starter based on the generated editorial portfolio preview.
+Personal site for Luna Chen: game projects, AI lab, reading shelf, blog and studio
+calendar. Static build with [Astro](https://astro.build), deployed to
+<https://lunaaastudio.com> via Tencent EdgeOne Makers.
 
-## Run locally
+## Commands
 
 ```bash
 npm install
-npm run dev
+npm run dev        # local dev server
+npm run build      # static build into dist/ (regenerates the OG image first)
+npm run preview    # serve dist/ locally
+npm run check      # type-check the TypeScript sources
+npm run sync:blog  # pull published posts into src/content/blog
+npm run og         # regenerate public/og/default.png
 ```
 
-Then open http://localhost:4321
+## Architecture
 
-## Important
-The homepage artwork and card thumbnails are CSS placeholders, not copyrighted game images.
-Replace them with your own portfolio images in `/public`.
-
-## Deploy
-Build with:
-
-```bash
-npm run build
+```
+src/
+├─ content.config.ts        Content-collection schema (blog)
+├─ content/blog/*.md        Blog posts — Markdown + frontmatter, one file per post
+├─ lib/blog.ts              Blog query helpers (sorting, date formatting)
+├─ i18n/
+│  ├─ en.ts                 English copy — the source of truth for message keys
+│  ├─ zh.ts                 Chinese copy, typed against the English key set
+│  └─ index.ts              Locale helpers
+├─ data/                    Structured content, types only — no copy lives here
+│  ├─ site.ts               Identity, navigation, social links, skills
+│  ├─ projects.ts           01 GAME PROJECTS
+│  ├─ aiLab.ts              02 AI LAB
+│  ├─ library.ts            03 LIBRARY
+│  └─ calendar.ts           Calendar log
+├─ layouts/
+│  └─ BaseLayout.astro      Document shell only
+├─ components/
+│  ├─ Seo.astro             Title, canonical, Open Graph, JSON-LD
+│  ├─ Header.astro          Primary navigation
+│  ├─ Footer.astro          Social links
+│  ├─ home/                 Homepage sections
+│  └─ ui/                   Cards and section headers
+├─ scripts/                 Client-side behaviour, bundled once for the whole site
+│  ├─ i18n.ts               Language toggle
+│  ├─ reveal.ts             Scroll reveal
+│  ├─ cursor.ts             Custom cursor
+│  ├─ fireworks.ts          Pointer fireworks
+│  └─ lightbox.ts           Image lightbox
+├─ styles/
+│  ├─ index.css             Layer manifest — import order IS the cascade order
+│  ├─ tokens.css            Design tokens
+│  ├─ base.css  shell.css  home.css  blog.css  about.css
+│  ├─ polish.css  calendar.css  art-practice.css  overlays.css
+│  ├─ responsive.css        Breakpoint overrides
+│  └─ theme-dark.css        Dark edition of the art practice page
+└─ pages/                   Routes; thin wrappers around components
 ```
 
-You can deploy the generated site to your preferred hosting provider and connect `lunaaa.studio`.
+### The four rules this layout follows
+
+1. **Copy lives in one place.** Every user-facing string is a key in
+   `src/i18n/en.ts` (English) and `src/i18n/zh.ts` (Chinese). Data modules and
+   components reference those keys, so translating the site never means touching
+   a template, and a missing Chinese string is a compile error rather than a
+   blank spot on the page.
+2. **Data is separate from views.** `src/data/*` holds structure — titles, URLs,
+   image paths, tags — with no markup. `src/components/*` turns that structure
+   into HTML. Adding a project means adding one object, not editing a template.
+3. **The layout is a shell.** `BaseLayout.astro` only assembles the document:
+   head, header, slot, footer, and the one bundled client script. Everything
+   else is a component.
+4. **Styles are layered, not monolithic.** The stylesheet was split into
+   contiguous layers that keep the original cascade order, so the rendering is
+   unchanged but each area can be maintained on its own.
+
+### Content
+
+Blog posts live in `src/content/blog/` as Markdown files. The file name is the
+URL slug and the frontmatter is validated by `src/content.config.ts`, so a
+malformed post fails the build instead of shipping a broken card.
+
+`scripts/sync-blog.mjs` bridges the WorkBuddy cloud database to this folder:
+it writes one Markdown file per published post and removes posts that are no
+longer published.
+
+### Internationalisation
+
+The site ships English and Chinese. English is rendered into the HTML at build
+time, so it is fully indexable; the Chinese toggle swaps the copy in the
+browser and persists the choice in `localStorage`. `<html lang>` follows the
+active locale.
+
+### SEO
+
+- `@astrojs/sitemap` generates `sitemap-index.xml`; `public/robots.txt`
+  points at it.
+- `Seo.astro` emits the canonical URL, Open Graph and Twitter cards, and
+  JSON-LD (`WebSite`, `Person`, and `BlogPosting` on articles).
+- `public/og/default.png` is the share image, generated by
+  `scripts/generate-og.mjs` from the homepage artwork.

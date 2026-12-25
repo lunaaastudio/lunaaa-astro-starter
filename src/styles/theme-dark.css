@@ -1,0 +1,118 @@
+/* ============================================================
+   Art Practice — dark edition
+   Scoped to body.theme-dark; only /art-practice passes theme="dark".
+   ============================================================ */
+body.theme-dark{
+  --bg:#121212;
+  --ink:#efe9de;
+  --muted:rgba(239,233,222,.56);
+  --rule:rgba(239,233,222,.14);
+  --mist:#1b1b1b;
+  --purple:#c8b08c;
+  --lilac:#c8b08c;
+  background:#121212;
+  color:var(--ink);
+}
+body.theme-dark:after{opacity:.05}
+body.theme-dark,body.theme-dark a,body.theme-dark button{cursor:auto}
+body.theme-dark a,body.theme-dark button{cursor:pointer}
+body.theme-dark .cursor-ring,body.theme-dark .fireworks-canvas{display:none}
+
+/* chrome: header + footer */
+body.theme-dark .site-header{background:rgba(18,18,18,.84);border-bottom-color:rgba(239,233,222,.08)}
+body.theme-dark .brand{color:var(--ink)}
+body.theme-dark .brand .brand-guitar{color:var(--purple)}
+body.theme-dark nav a{color:rgba(239,233,222,.62)}
+body.theme-dark nav a:hover,body.theme-dark nav a[aria-current=page]{color:var(--ink)}
+body.theme-dark nav a:after{background:var(--purple)}
+body.theme-dark .lang-toggle{color:rgba(239,233,222,.58);border-color:rgba(239,233,222,.2)}
+body.theme-dark .lang-toggle:hover{color:var(--purple);border-color:var(--purple)}
+body.theme-dark .footer{color:rgba(239,233,222,.58);border-top-color:rgba(239,233,222,.12)}
+body.theme-dark .footer a:hover,body.theme-dark .footer-top:hover{color:var(--purple)}
+
+/* page frame: full width, hairline separators */
+body.theme-dark .art-page{max-width:none;min-height:0;padding:46px 0 110px}
+body.theme-dark .art-head{padding-bottom:24px;border-bottom:1px solid var(--rule)}
+body.theme-dark .art-head h1{font-family:var(--display);font-size:clamp(36px,3.4vw,54px);font-weight:500;letter-spacing:.01em;text-transform:none;line-height:1}
+body.theme-dark .art-threads{margin-top:0}
+body.theme-dark .art-thread{padding:78px 0;border-top:1px solid var(--rule)}
+body.theme-dark .art-thread:first-child{border-top:0;padding-top:62px}
+
+/* type scale: featured > installations > paintings > media / performance */
+body.theme-dark .art-thread-title{font-family:var(--display);font-weight:500;font-size:34px;line-height:1.1;letter-spacing:0}
+body.theme-dark .art-thread-meta{margin-top:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+body.theme-dark .art-thread-desc{margin-top:18px;max-width:64ch;font-size:16.5px;line-height:1.8;color:rgba(239,233,222,.72)}
+body.theme-dark .art-thread-title a:hover{color:var(--purple)}
+body.theme-dark .art-more{margin-top:26px;font-size:12.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--purple)}
+
+/* shared image treatment: near-square corners, hairline, deep soft shadow */
+body.theme-dark .art-shot,
+body.theme-dark .art-pile img,
+body.theme-dark .art-video,
+body.theme-dark .art-thread-shot{border-radius:2px;border-color:rgba(239,233,222,.08);background:var(--mist)}
+body.theme-dark .lightbox-img{border-radius:2px}
+
+/* 01 featured project: text column + large image */
+body.theme-dark .art-thread-featured{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);column-gap:72px;align-items:start}
+body.theme-dark .art-thread-featured > .art-thread-text{grid-column:1;grid-row:1}
+body.theme-dark .art-thread-featured .art-thread-title{font-size:clamp(40px,3.8vw,60px);line-height:1.03}
+body.theme-dark .art-thread-featured > .art-thread-shot{grid-column:2;grid-row:1;max-width:none;margin:0;box-shadow:0 60px 120px -70px rgba(0,0,0,.95)}
+
+/* 02 installations: text column + media column */
+body.theme-dark .art-thread-secondary .art-thread-title{font-size:38px}
+body.theme-dark .art-entry{max-width:none;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);column-gap:72px;align-items:start;margin-top:64px}
+body.theme-dark .art-entry > .art-entry-text{grid-column:1;grid-row:1}
+body.theme-dark .art-entry-title{font-family:var(--display);font-size:24px;font-weight:500;line-height:1.2}
+body.theme-dark .art-entry-meta{margin-top:10px;font-size:12px;letter-spacing:.16em;color:var(--muted)}
+body.theme-dark .art-entry-prose{margin-top:14px}
+body.theme-dark .art-entry-prose p{font-size:15.5px;line-height:1.8;color:rgba(239,233,222,.7)}
+body.theme-dark .art-entry > .art-shot,
+body.theme-dark .art-entry > .art-video{grid-column:2;grid-row:1;margin:0}
+body.theme-dark .art-entry > .art-entry-shots{grid-column:2;grid-row:2;margin-top:14px;gap:14px}
+body.theme-dark .art-entry-shots .art-shot{aspect-ratio:2/3}
+
+/* 03 paintings: hung like a wall, never cropped */
+body.theme-dark .art-thread-gallery .art-thread-title{font-size:30px}
+body.theme-dark .art-pile-paintings{display:block;columns:3;column-gap:36px;max-width:none;margin-top:40px}
+body.theme-dark .art-pile-paintings img{aspect-ratio:auto;object-fit:contain;margin:0 0 36px;border:1px solid rgba(239,233,222,.08);box-shadow:0 50px 90px -50px rgba(0,0,0,.95);break-inside:avoid}
+body.theme-dark .art-pile-paintings img.painting-series{column-span:all;width:100%}
+body.theme-dark .art-series-note{margin-top:34px;padding-top:22px;border-top:1px solid var(--rule);max-width:64ch}
+body.theme-dark .art-series-title{font-family:var(--display);font-size:22px;font-weight:500;color:var(--ink);letter-spacing:.01em}
+body.theme-dark .art-series-desc{margin-top:10px;font-size:15.5px;line-height:1.8;color:rgba(239,233,222,.72)}
+body.theme-dark .art-series-label{margin-top:18px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+body.theme-dark .art-series-works{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 20px;font-family:var(--display);font-size:16px;color:var(--ink)}
+body.theme-dark .art-series-medium{margin-top:14px;font-size:13px;letter-spacing:.04em;color:var(--muted)}
+
+/* 04 / 05 media + performance: contact strips */
+body.theme-dark .art-thread-minor .art-thread-title{font-size:26px}
+body.theme-dark .art-pile-media{columns:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;max-width:none;margin-top:30px}
+body.theme-dark .art-pile-media img{aspect-ratio:4/5;object-fit:cover;margin:0}
+body.theme-dark .art-pile-performance{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:none;margin-top:30px}
+
+@media (max-width:1100px){
+  body.theme-dark .art-thread-featured,
+  body.theme-dark .art-entry{grid-template-columns:1fr;row-gap:28px}
+  body.theme-dark .art-thread-featured > .art-thread-text,
+  body.theme-dark .art-thread-featured > .art-thread-shot{grid-column:1;grid-row:auto}
+  body.theme-dark .art-entry > .art-entry-text,
+  body.theme-dark .art-entry > .art-shot,
+  body.theme-dark .art-entry > .art-video,
+  body.theme-dark .art-entry > .art-entry-shots{grid-column:1;grid-row:auto}
+  body.theme-dark .art-pile-paintings{columns:2}
+  body.theme-dark .art-pile-media,
+  body.theme-dark .art-pile-performance{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  body.theme-dark .art-page{padding:28px 0 80px}
+  body.theme-dark .art-head h1{font-size:30px}
+  body.theme-dark .art-thread{padding:52px 0}
+  body.theme-dark .art-thread-title{font-size:26px}
+  body.theme-dark .art-thread-featured .art-thread-title{font-size:32px}
+  body.theme-dark .art-thread-secondary .art-thread-title,
+  body.theme-dark .art-thread-gallery .art-thread-title{font-size:26px}
+  body.theme-dark .art-pile-paintings{columns:1}
+  body.theme-dark .art-pile-media,
+  body.theme-dark .art-pile-performance{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body.theme-dark .art-entry-shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.theme-dark .art-entry{margin-top:44px}
+}

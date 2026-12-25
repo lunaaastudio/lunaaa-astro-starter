@@ -1,0 +1,81 @@
+/* ============================================================
+   The Land of Nothingness — exhibition page (curatorial / editorial)
+   Used only by /art-practice/the-land-of-nothingness (theme="dark").
+   ============================================================ */
+.exh{padding:36px 0 120px}
+.exh-back{display:inline-block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .2s ease}
+.exh-back:hover{color:var(--ink)}
+
+.exh-head{max-width:1120px;padding:56px 0 0}
+.exh-kicker{margin:0;font-size:11.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--purple)}
+.exh-title{margin:20px 0 0;font-family:var(--display);font-weight:500;font-size:clamp(38px,5vw,76px);line-height:1.04;letter-spacing:.005em;color:var(--ink);text-wrap:balance}
+.exh-title-alt{display:block;margin-top:16px;font-family:var(--display);font-size:clamp(18px,1.7vw,26px);letter-spacing:.4em;color:rgba(239,233,222,.5)}
+.exh-subtitle{margin:20px 0 0;font-family:var(--display);font-style:italic;font-size:clamp(19px,1.8vw,27px);line-height:1.35;color:rgba(239,233,222,.82)}
+.exh-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 40px;margin:46px 0 0;padding:26px 0 0;border-top:1px solid var(--rule)}
+.exh-meta dt{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.exh-meta dd{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--ink)}
+
+.exh-hero{margin:46px 0 0}
+.exh-hero img{display:block;width:100%;height:auto;cursor:zoom-in}
+.exh-hero figcaption{margin-top:12px;font-size:12px;letter-spacing:.05em;color:var(--muted)}
+
+.exh-sec{margin-top:104px}
+.exh-label{margin:0;padding-bottom:16px;border-bottom:1px solid var(--rule);font-size:11.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--purple)}
+
+.exh-ov{margin-top:38px;max-width:780px}
+.exh-ov p{margin:0 0 22px;font-size:16.5px;line-height:1.85;color:rgba(239,233,222,.78)}
+.exh-ov p:last-child{margin-bottom:0}
+.exh-ov p:first-child{font-family:var(--display);font-size:clamp(21px,1.8vw,26px);line-height:1.5;color:var(--ink)}
+
+.exh-views{display:flex;flex-direction:column;gap:30px;margin-top:38px}
+.exh-view{margin:0}
+.exh-view img{display:block;width:100%;height:auto;cursor:zoom-in}
+.exh-view-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;align-items:start}
+.exh-view-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;align-items:start}
+
+.exh-group{margin-top:72px}
+.exh-group-title{display:flex;align-items:baseline;gap:18px;margin:0 0 32px;font-family:var(--display);font-weight:500;font-size:clamp(24px,2.3vw,34px);line-height:1.15;color:var(--ink)}
+.exh-group-no{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.2em;color:var(--muted)}
+.exh-work{margin:0 0 56px}
+.exh-work:last-child{margin-bottom:0}
+.exh-work img{display:block;width:100%;height:auto;cursor:zoom-in}
+.exh-work-cap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule)}
+.exh-work-title{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(19px,1.5vw,23px);line-height:1.3;color:var(--ink)}
+.exh-work-medium{margin:0;font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+.exh-refl-note{margin:30px 0 0;font-size:12.5px;letter-spacing:.04em;color:var(--muted)}
+.exh-refl{max-width:760px;margin:26px 0 0;padding-left:30px;border-left:1px solid var(--rule)}
+.exh-refl p{margin:0 0 20px;font-size:16px;line-height:1.85;color:rgba(239,233,222,.72)}
+.exh-refl p:last-child{margin-bottom:0}
+.exh-refl .exh-quote{margin:30px 0;padding:0}
+.exh-refl .exh-quote .exh-quote-en{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(20px,1.7vw,25px);line-height:1.5;color:var(--ink)}
+.exh-refl .exh-quote .exh-quote-en:empty{display:none}
+.exh-refl .exh-quote .exh-quote-zh{margin:12px 0 0;font-family:var(--display);font-size:17px;letter-spacing:.08em;line-height:1.7;color:rgba(239,233,222,.62)}
+
+.exh-cat{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:64px;align-items:end;margin-top:38px}
+.exh-cat-fig{margin:0}
+.exh-cat-fig img{display:block;width:100%;height:auto;cursor:zoom-in}
+.exh-cat-title{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(26px,2.4vw,36px);line-height:1.15;color:var(--ink)}
+.exh-cat-desc{margin:18px 0 0;max-width:46ch;font-size:16px;line-height:1.8;color:rgba(239,233,222,.72)}
+.exh-btn{display:inline-block;margin-top:30px;padding:15px 28px;border:1px solid rgba(239,233,222,.3);font-size:11.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);transition:border-color .25s ease,color .25s ease}
+.exh-btn:hover{border-color:var(--purple);color:var(--purple)}
+
+@media (max-width:900px){
+  .exh-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+  .exh-sec{margin-top:76px}
+  .exh-cat{grid-template-columns:1fr;gap:32px;align-items:start}
+  .exh-cat-fig{max-width:360px}
+}
+@media (max-width:640px){
+  .exh{padding:22px 0 84px}
+  .exh-head{padding-top:36px}
+  .exh-title-alt{letter-spacing:.3em}
+  .exh-hero{margin-top:32px}
+  .exh-views{gap:18px}
+  .exh-view-pair,.exh-view-trio{grid-template-columns:1fr;gap:18px}
+  .exh-group{margin-top:52px}
+  .exh-group-title{gap:12px}
+  .exh-work{margin-bottom:38px}
+  .exh-work-cap{flex-direction:column;align-items:flex-start;gap:4px}
+  .exh-refl{padding-left:18px}
+}

@@ -1,5 +1,24 @@
-node_modules/
+# build output
 dist/
 .astro/
+
+# dependencies
+node_modules/
+
+# edgeone local runtime state
+.edgeone/
+
+# environment
 .env
-*.log
+.env.production
+
+# logs
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# editor / os
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/

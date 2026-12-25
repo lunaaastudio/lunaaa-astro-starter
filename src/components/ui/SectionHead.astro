@@ -1,0 +1,20 @@
+---
+import { en } from "../../i18n";
+import type { MessageKey } from "../../i18n";
+
+interface Props {
+  /** Two-digit section number, e.g. "01". */
+  index: string;
+  titleKey: MessageKey;
+  /** Item count shown on the right. */
+  count: number;
+  countKey: MessageKey;
+}
+
+const { index, titleKey, count, countKey } = Astro.props;
+---
+
+<div class="section-head">
+  <h2><span>{index}</span><span data-i18n={titleKey}>{en[titleKey]}</span></h2>
+  <p class="section-note"><b>{count}</b> <span data-i18n={countKey}>{en[countKey]}</span></p>
+</div>

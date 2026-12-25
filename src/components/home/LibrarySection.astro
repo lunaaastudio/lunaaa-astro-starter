@@ -1,0 +1,36 @@
+---
+import SectionHead from "../ui/SectionHead.astro";
+import BookCard from "../ui/BookCard.astro";
+import { books, libraryTags } from "../../data/library";
+import { en } from "../../i18n";
+---
+
+<section id="library" class="section-block">
+  <SectionHead index="03" titleKey="sec.library" count={books.length} countKey="note.books" />
+
+  <div class="library-filters" role="group" aria-label="Filter books by tag">
+    <button class="filter-btn is-active" data-filter="all" data-i18n="tag.all">{en["tag.all"]}</button>
+    {libraryTags.map((tag) => (
+      <button class="filter-btn" data-filter={tag.id} data-i18n={tag.labelKey}>{en[tag.labelKey]}</button>
+    ))}
+  </div>
+
+  <div class="card-grid">
+    {books.map((book, index) => <BookCard book={book} index={index} />)}
+  </div>
+</section>
+
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+  const bookCards = document.querySelectorAll<HTMLElement>("#library .work-card");
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach((other) => other.classList.toggle("is-active", other === button));
+      const active = button.dataset.filter;
+      bookCards.forEach((card) => {
+        card.classList.toggle("is-hidden", active !== "all" && card.dataset.tag !== active);
+      });
+    });
+  });
+</script>

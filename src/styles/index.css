@@ -1,0 +1,35 @@
+/* ---------------------------------------------------------------------------
+ * Style layers.
+ *
+ * The import order below IS the cascade order — every layer is a contiguous
+ * slice of the original single-file stylesheet, so the rendered result is
+ * identical while each layer can now be maintained on its own.
+ *
+ *   tokens       design tokens (colour, type)
+ *   base         reset, document defaults, layout container
+ *   shell        site header, primary nav, language toggle
+ *   home         homepage hero + the four content sections
+ *   blog         blog article page
+ *   about        about page
+ *   polish       cross-cutting refinements, scroll reveal, sticky header
+ *   calendar     calendar page
+ *   art-practice art practice + project detail pages
+ *   overlays     scrollbar, custom cursor
+ *   responsive   breakpoint overrides
+ *   theme-dark   dark edition of the art practice page
+ *   exhibition   curatorial exhibition page
+ * ------------------------------------------------------------------------- */
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./shell.css";
+@import "./home.css";
+@import "./blog.css";
+@import "./about.css";
+@import "./polish.css";
+@import "./calendar.css";
+@import "./art-practice.css";
+@import "./overlays.css";
+@import "./responsive.css";
+@import "./theme-dark.css";
+@import "./exhibition.css";

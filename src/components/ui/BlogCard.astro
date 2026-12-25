@@ -1,0 +1,39 @@
+---
+import { en } from "../../i18n";
+import type { MessageKey } from "../../i18n";
+
+interface Props {
+  post: {
+    slug: string;
+    title: string;
+    excerpt: string;
+    coverImage?: string;
+    date: string;
+    dateLabel: string;
+  };
+}
+
+const { post } = Astro.props;
+
+// New posts may not have a translation yet; only opt into the language toggle
+// when the dictionary actually carries a string for this slug.
+const titleKey = `blog.${post.slug}.title` as MessageKey;
+const excerptKey = `blog.${post.slug}.excerpt` as MessageKey;
+const hasTitle = titleKey in en;
+const hasExcerpt = excerptKey in en;
+---
+
+<article class="blog-post">
+  <a href={`/blog/${post.slug}`} class="blog-link">
+    <time class="blog-date" datetime={post.date}>{post.dateLabel}</time>
+    <h3 class="blog-title" data-i18n={hasTitle ? titleKey : undefined}>{post.title}</h3>
+    <p class="blog-excerpt" data-i18n={hasExcerpt ? excerptKey : undefined}>{post.excerpt}</p>
+    {
+      post.coverImage ? (
+        <img class="blog-thumb" src={post.coverImage} alt="" loading="lazy" />
+      ) : (
+        <span class="blog-more">→</span>
+      )
+    }
+  </a>
+</article>

@@ -1,0 +1,34 @@
+---
+import { en } from "../../i18n";
+import { libraryTags } from "../../data/library";
+import type { Book } from "../../data/library";
+
+interface Props {
+  book: Book;
+  index: number;
+}
+
+const { book, index } = Astro.props;
+const position = String(index + 1).padStart(2, "0");
+const tag = libraryTags.find((t) => t.id === book.tag)!;
+---
+
+<article class="work-card" data-tag={book.tag}>
+  <a href={book.href} target="_blank" rel="noopener">
+    <div
+      class="thumb lib-cover"
+      data-title={en[book.titleKey]}
+      data-i18n-attr-title={book.titleKey}
+      style={`background-image:url('${book.cover}')`}
+    >
+    </div>
+    <div class="card-line">
+      <span>{position}</span><h3 data-i18n={book.titleKey}>{en[book.titleKey]}</h3><span>→</span>
+    </div>
+    <p>
+      <span class="tag" data-i18n={tag.labelKey}>{en[tag.labelKey]}</span> {book.author}
+      <span class={`status is-${book.status}`} data-i18n={book.statusKey}>{en[book.statusKey]}</span>
+    </p>
+    <p class="bio" data-i18n={book.bioKey}>{en[book.bioKey]}</p>
+  </a>
+</article>

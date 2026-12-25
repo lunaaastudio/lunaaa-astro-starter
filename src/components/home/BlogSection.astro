@@ -1,0 +1,21 @@
+---
+import SectionHead from "../ui/SectionHead.astro";
+import BlogCard from "../ui/BlogCard.astro";
+import { getPublishedPosts } from "../../lib/blog";
+
+const posts = await getPublishedPosts();
+---
+
+{
+  posts.length > 0 && (
+    <section id="blog" class="section-block">
+      <SectionHead index="04" titleKey="sec.blog" count={posts.length} countKey="note.posts" />
+
+      <div class="blog-list">
+        {posts.map((post) => (
+          <BlogCard post={post} />
+        ))}
+      </div>
+    </section>
+  )
+}

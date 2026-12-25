@@ -1,13 +1,25 @@
 {
-  "name": "lunaaa-astro-starter",
+  "name": "lunaaa-astro-site",
   "type": "module",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Luna Chen — game designer's portfolio, blog and studio site.",
   "scripts": {
     "dev": "astro dev",
+    "start": "astro dev",
+    "og": "node scripts/generate-og.mjs",
+    "prebuild": "node scripts/generate-og.mjs",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "tsc --noEmit -p tsconfig.check.json",
+    "sync:blog": "node scripts/sync-blog.mjs"
   },
   "dependencies": {
-    "astro": "^5.0.0"
+    "@astrojs/sitemap": "^3.6.0",
+    "astro": "^5.18.2",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
   }
 }
