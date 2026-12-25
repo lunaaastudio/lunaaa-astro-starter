@@ -1056,6 +1056,7 @@ body.theme-dark .art-entry-shots .art-shot{aspect-ratio:2/3}
 body.theme-dark .art-thread-gallery .art-thread-title{font-size:30px}
 body.theme-dark .art-pile-paintings{display:block;columns:3;column-gap:36px;max-width:none;margin-top:40px}
 body.theme-dark .art-pile-paintings img{aspect-ratio:auto;object-fit:contain;margin:0 0 36px;border:1px solid rgba(239,233,222,.08);box-shadow:0 50px 90px -50px rgba(0,0,0,.95);break-inside:avoid}
+body.theme-dark .art-pile-paintings img.painting-series{column-span:all;width:100%}
 
 /* 04 / 05 media + performance: contact strips */
 body.theme-dark .art-thread-minor .art-thread-title{font-size:26px}
