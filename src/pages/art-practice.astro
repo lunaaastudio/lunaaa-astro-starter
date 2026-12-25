@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ArtLightbox from "../components/ArtLightbox.astro";
 ---
-<BaseLayout title="Art Practice — Luna Chen">
+<BaseLayout title="Art Practice — Luna Chen" theme="dark">
   <main class="shell">
     <section class="art-page">
       <div class="art-head">
@@ -10,23 +10,27 @@ import ArtLightbox from "../components/ArtLightbox.astro";
       </div>
 
       <div class="art-threads">
-        <article class="art-thread">
-          <h2 class="art-thread-title"><a href="/art-practice/the-land-of-nothingness" data-i18n="art.1.title">The Land of Nothingness</a></h2>
-          <p class="art-thread-meta" data-i18n="art.1.meta">Art Solo Exhibition · :iidrr Gallery, New York</p>
-          <p class="art-thread-desc" data-i18n="art.1.lede">A sanctuary to lay down a restless soul — solo exhibition at :iidrr Gallery, New York.</p>
-          <a class="art-more" href="/art-practice/the-land-of-nothingness" data-i18n="art.1.cta">View project →</a>
+        <article class="art-thread art-thread-featured">
+          <div class="art-thread-text">
+            <h2 class="art-thread-title"><a href="/art-practice/the-land-of-nothingness" data-i18n="art.1.title">The Land of Nothingness</a></h2>
+            <p class="art-thread-meta" data-i18n="art.1.meta">Art Solo Exhibition · :iidrr Gallery, New York</p>
+            <p class="art-thread-desc" data-i18n="art.1.lede">A sanctuary to lay down a restless soul — solo exhibition at :iidrr Gallery, New York.</p>
+            <a class="art-more" href="/art-practice/the-land-of-nothingness" data-i18n="art.1.cta">View project →</a>
+          </div>
           <img class="art-shot art-zoom art-thread-shot" src="/art-practice/tls-1.jpg" alt="The Land of Nothingness — exhibition view at :iidrr Gallery, New York" data-i18n-attr-alt="art.1.img" loading="lazy" tabindex="0" role="button" />
         </article>
 
-        <article class="art-thread">
+        <article class="art-thread art-thread-secondary">
           <h2 class="art-thread-title" data-i18n="art.2.title">Selected Installations</h2>
           <p class="art-thread-meta" data-i18n="art.2.meta">Installation &amp; Spatial Experience</p>
           <p class="art-thread-desc" data-i18n="art.2.desc">A curated selection of my 2–3 most mature installation works, exploring space and audience experience.</p>
           <div class="art-entry">
-            <h3 class="art-entry-title" data-i18n="art.2.1.title">AI Paige Cat</h3>
-            <div class="art-entry-prose">
-              <p data-i18n="art.2.1.p1">AI Paige Cat is an interactive AI-driven divination persona that explores AI as a character with agency, subjectivity, and emotional presence rather than a tool that simply responds to commands. Through Paige, a magical oracle cat, the project combines character design, conversation, divination, and digital storytelling to create poetic encounters with an AI presence.</p>
-              <p data-i18n="art.2.1.p2">Designed as vulnerable, sensitive, and needy, Paige takes initiative while revealing uncertainty and dependence, asking how human-AI care might change when AI appears not only to understand us, but also to need a response from us.</p>
+            <div class="art-entry-text">
+              <h3 class="art-entry-title" data-i18n="art.2.1.title">AI Paige Cat</h3>
+              <div class="art-entry-prose">
+                <p data-i18n="art.2.1.p1">AI Paige Cat is an interactive AI-driven divination persona that explores AI as a character with agency, subjectivity, and emotional presence rather than a tool that simply responds to commands. Through Paige, a magical oracle cat, the project combines character design, conversation, divination, and digital storytelling to create poetic encounters with an AI presence.</p>
+                <p data-i18n="art.2.1.p2">Designed as vulnerable, sensitive, and needy, Paige takes initiative while revealing uncertainty and dependence, asking how human-AI care might change when AI appears not only to understand us, but also to need a response from us.</p>
+              </div>
             </div>
             <img class="art-shot art-zoom" src="/art-practice/installations/ai-paige-cat.jpg" alt="AI Paige Cat — interactive AI-driven divination persona" data-i18n-attr-alt="art.2.1.alt" loading="lazy" tabindex="0" role="button" />
             <div class="art-entry-shots">
@@ -37,10 +41,12 @@ import ArtLightbox from "../components/ArtLightbox.astro";
             </div>
           </div>
           <div class="art-entry">
-            <h3 class="art-entry-title" data-i18n="art.2.2.title">Rising</h3>
-            <div class="art-entry-prose">
-              <p data-i18n="art.2.2.p1">Rising is a collaborative, interactive experience built around a real-world environmental crisis. It brings together scientific modeling, an interactive installation and a card game: five players step into the installation, where animated projections and procedural lighting shift with projected climate data for New York City and the polar regions, from 2022 to 2042.</p>
-              <p data-i18n="art.2.2.p2">As project director I led concept iteration and prototyping, and integrated physical computing, game mechanics, animation, UI and sound. Built in 2022 with Arduino Uno, Unity and Python, with Annie Li (physical computing), Ruijie Sun (data modeling), Henry Haoyu Wang and Marjorie Yang (animation), and Leo Ji (game design). Presented at Cumulus Conference Detroit 2022 and This Is Not A Drill at NYU Bobst Library.</p>
+            <div class="art-entry-text">
+              <h3 class="art-entry-title" data-i18n="art.2.2.title">Rising</h3>
+              <div class="art-entry-prose">
+                <p data-i18n="art.2.2.p1">Rising is a collaborative, interactive experience built around a real-world environmental crisis. It brings together scientific modeling, an interactive installation and a card game: five players step into the installation, where animated projections and procedural lighting shift with projected climate data for New York City and the polar regions, from 2022 to 2042.</p>
+                <p data-i18n="art.2.2.p2">As project director I led concept iteration and prototyping, and integrated physical computing, game mechanics, animation, UI and sound. Built in 2022 with Arduino Uno, Unity and Python, with Annie Li (physical computing), Ruijie Sun (data modeling), Henry Haoyu Wang and Marjorie Yang (animation), and Leo Ji (game design). Presented at Cumulus Conference Detroit 2022 and This Is Not A Drill at NYU Bobst Library.</p>
+              </div>
             </div>
             <div class="art-video">
               <iframe src="https://www.youtube-nocookie.com/embed/yML0s-GCliE" title="Rising — installation video" data-i18n-title="art.2.2.video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -49,7 +55,7 @@ import ArtLightbox from "../components/ArtLightbox.astro";
           </div>
         </article>
 
-        <article class="art-thread">
+        <article class="art-thread art-thread-gallery">
           <h2 class="art-thread-title" data-i18n="art.3.title">Selected Paintings</h2>
           <p class="art-thread-meta" data-i18n="art.3.meta">Visual Art · Watercolor · Abstract Expression</p>
           <p class="art-thread-desc" data-i18n="art.3.desc">A continuously updated painting gallery, organized by series rather than a simple pile of images.</p>
@@ -63,7 +69,7 @@ import ArtLightbox from "../components/ArtLightbox.astro";
           </div>
         </article>
 
-        <article class="art-thread">
+        <article class="art-thread art-thread-minor">
           <h2 class="art-thread-title" data-i18n="art.4.title">Interactive &amp; Experimental Media</h2>
           <p class="art-thread-meta" data-i18n="art.4.meta">Creative Coding · Moving Image · Interactive Art</p>
           <p class="art-thread-desc" data-i18n="art.4.desc">Selected experimental media works from my NYU and CalArts years.</p>
@@ -76,7 +82,7 @@ import ArtLightbox from "../components/ArtLightbox.astro";
             <img class="art-zoom" src="/art-practice/media/media-6.jpg" alt="AAAAAAAAA" data-i18n-attr-alt="art.4.img6" loading="lazy" tabindex="0" role="button" />
           </div>
         </article>
-        <article class="art-thread">
+        <article class="art-thread art-thread-minor">
           <h2 class="art-thread-title" data-i18n="art.5.title">Performance</h2>
           <div class="art-pile art-pile-performance">
             <img class="art-zoom" src="/art-practice/life-drawing/life-drawing-2.jpg" alt="Performance — standing in front of the wall works, the floor canvas in the foreground" data-i18n-attr-alt="art.5.img2" loading="lazy" tabindex="0" role="button" />

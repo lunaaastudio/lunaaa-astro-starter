@@ -5,7 +5,8 @@ import Footer from "../components/Footer.astro";
 
 const {
   title = "lunaaastudio",
-  description = "Designer working across Games, AI & Human Experience."
+  description = "Designer working across Games, AI & Human Experience.",
+  theme = "light"
 } = Astro.props;
 ---
 <!doctype html>
@@ -18,7 +19,7 @@ const {
     <link rel="apple-touch-icon" href="/favicon.svg?v=2" />
     <title>{title}</title>
   </head>
-  <body>
+  <body class={theme === "dark" ? "theme-dark" : undefined}>
     <div class="cursor-ring" aria-hidden="true"></div>
     <canvas class="fireworks-canvas" aria-hidden="true"></canvas>
     <Header />
@@ -588,7 +589,7 @@ const {
       /* custom cursor: gradient purple circle */
       (function () {
         const ring = document.querySelector(".cursor-ring");
-        if (!ring || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+        if (!ring || document.body.classList.contains("theme-dark") || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
         let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, shown = false;
         addEventListener("mousemove", (e) => {
           tx = e.clientX; ty = e.clientY;
@@ -610,7 +611,8 @@ const {
       /* mouse fireworks: smaller, calmer bursts + delayed comet trail */
       (function () {
         const canvas = document.querySelector(".fireworks-canvas");
-        if (!canvas || !window.matchMedia("(hover:hover) and (pointer:fine)").matches ||
+        if (!canvas || document.body.classList.contains("theme-dark") ||
+            !window.matchMedia("(hover:hover) and (pointer:fine)").matches ||
             window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
