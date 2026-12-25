@@ -2,106 +2,139 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArtLightbox from "../../components/ArtLightbox.astro";
 ---
-<BaseLayout title="The Land of Nothingness — Luna Chen">
+<BaseLayout title="The Land of Nothingness — Luna Chen" theme="dark">
   <main class="shell">
-    <section class="art-page">
-      <a class="art-back" href="/art-practice" data-i18n="art.back">← Art Practice</a>
+    <article class="exh">
+      <a class="exh-back" href="/art-practice" data-i18n="art.back">← Art Practice</a>
 
-      <div class="art-head">
-        <h1 data-i18n="art.1.title">The Land of Nothingness</h1>
-      </div>
-      <p class="art-thread-meta" data-i18n="art.1.meta">Art Solo Exhibition · :iidrr Gallery, New York</p>
-      <dl class="art-specs">
-        <div><dt data-i18n="art.1.mediumLabel">Medium</dt><dd data-i18n="art.1.medium">Mixed Media</dd></div>
-        <div><dt data-i18n="art.1.dateLabel">Date</dt><dd data-i18n="art.1.date">2023.8.18 - 2023.8.27</dd></div>
-      </dl>
+      <header class="exh-head">
+        <p class="exh-kicker" data-i18n="exh.kicker">Solo Exhibition — :iidrr Gallery, New York</p>
+        <h1 class="exh-title"><span data-i18n="exh.title">The Land of Nothingness</span><span class="exh-title-alt" data-i18n="exh.titleAlt">无何有之乡</span></h1>
+        <p class="exh-subtitle" data-i18n="exh.subtitle">In Search of Belonging and Inner Freedom</p>
+        <dl class="exh-meta">
+          <div><dt data-i18n="exh.typeLabel">Exhibition</dt><dd data-i18n="exh.type">Solo Exhibition</dd></div>
+          <div><dt data-i18n="exh.venueLabel">Venue</dt><dd data-i18n="exh.venue">:iidrr Gallery, New York</dd></div>
+          <div><dt data-i18n="exh.dateLabel">Dates</dt><dd data-i18n="exh.date">August 18–27, 2023</dd></div>
+          <div><dt data-i18n="exh.mediumLabel">Medium</dt><dd data-i18n="exh.medium">Mixed Media</dd></div>
+        </dl>
+      </header>
 
-      <div class="art-prose">
-        <p data-i18n="art.1.p1">“The Land of Nothingness 无何有之乡” serves as a sanctuary for me to lay down my restless soul. This exhibition offers an exploration of my spiritual homeland and a contemplation of my personal experiences, drawing inspiration from the teachings of the Chinese philosopher Zhuangzi.</p>
-        <p data-i18n="art.1.p2">The exhibition begins by delving into the conflicts I face with the external world. As a woman who grew up in Quanzhou—a city known for its Hokkien language origins—and as someone who works and travels to various cities, I often feel like a foreigner. This sense of disconnection pervades whether I am in a bustling metropolis or back in my hometown. In places like Shanghai or New York, I feel a deep loneliness, for I alone understand my past and dreams. I attempt to reconnect with my cultural roots through diverse sources, such as Hokkien songs crafted by Taiwanese singers or the red tea my mother used to drink.</p>
-        <p data-i18n="art.1.p3">As I approach my graduation, I find myself reflecting on the reasons for both escaping my hometown and seeking refuge in these urban jungles. This introspection has led me to rediscover my pain, love, and constant nostalgia as a young woman, ultimately inspiring the creation of this exhibition.</p>
-        <p data-i18n="art.1.p4">During this transitional period, I find solace in the teachings of Zhuangzi, a revered Chinese philosopher who championed inner peace and metaphysical self-liberation. In my high school years, I was compelled to memorize quotes from Taoist representatives Zhuangzi and Laozi, which later left a subtle yet profound impact on me. The title of this exhibition is derived from a Zhuangzi quote:</p>
-        <blockquote class="art-quote">
-          <p data-i18n="art.1.quote">“You, sir, have a large tree and are troubled because it is of no use - why do you not plant it in a tract where there is nothing else, or in a wide and barren wild?”</p>
-          <p class="art-quote-zh" data-i18n="art.1.quoteZh">今子有大树，患其无用，何不树之于无何有之乡</p>
-        </blockquote>
-        <p data-i18n="art.1.p5">Here, Zhuangzi underscores the significance of a carefree inner shelter for individuals. By juxtaposing my personal experiences with Zhuangzi's carefree spiritual portrayal, I strive to attain the ideal state he describes. My goal is to utilize this journey to heal past wounds and uneasy feelings as someone living abroad, seeking inner peace and a spiritual haven within a sense of belonging.</p>
-      </div>
+      <figure class="exh-hero">
+        <img class="art-zoom" src="/art-practice/tls-10.jpg" alt="The Land of Nothingness — exhibition view at :iidrr Gallery, New York" data-i18n-attr-alt="art.1.img" tabindex="0" role="button" />
+        <figcaption data-i18n="exh.heroCap">Installation view, The Land of Nothingness, :iidrr Gallery, New York, 2023</figcaption>
+      </figure>
 
-      <h2 class="art-sub" data-i18n="art.views.title">Exhibition Views</h2>
-      <div class="art-gallery">
-        <img class="art-shot art-shot-main art-zoom" src="/art-practice/tls-1.jpg" alt="The Land of Nothingness — visitors at the opening, :iidrr Gallery, New York" data-i18n-attr-alt="art.views.1" loading="lazy" tabindex="0" role="button" />
-        <div class="art-shots">
-          <img class="art-shot art-zoom" src="/art-practice/tls-2.jpg" alt="Gallery storefront at night with the neon sign “The Land of Nothingness”" data-i18n-attr-alt="art.views.2" loading="lazy" tabindex="0" role="button" />
-          <img class="art-shot art-zoom" src="/art-practice/tls-3.jpg" alt="Gallery storefront during the day, visitors inside" data-i18n-attr-alt="art.views.3" loading="lazy" tabindex="0" role="button" />
-          <img class="art-shot art-zoom" src="/art-practice/tls-4.jpg" alt="Visitors entering the gallery" data-i18n-attr-alt="art.views.4" loading="lazy" tabindex="0" role="button" />
-          <img class="art-shot art-zoom" src="/art-practice/tls-5.jpg" alt="Exhibition signage — :iidrr Gallery, The Land of Nothingness, Mingyue Chen, August 18th to 27th, 2023" data-i18n-attr-alt="art.views.5" loading="lazy" tabindex="0" role="button" />
-          <img class="art-shot art-zoom" src="/art-practice/tls-6.jpg" alt="A visitor in front of the pink painting and the banner" data-i18n-attr-alt="art.views.6" loading="lazy" tabindex="0" role="button" />
-          <img class="art-shot art-zoom" src="/art-practice/tls-7.jpg" alt="Visitors watching the projected video work" data-i18n-attr-alt="art.views.7" loading="lazy" tabindex="0" role="button" />
-          <img class="art-shot art-zoom" src="/art-practice/tls-8.jpg" alt="Exhibition view — the gallery room with visitors" data-i18n-attr-alt="art.views.8" loading="lazy" tabindex="0" role="button" />
-          <img class="art-shot art-zoom" src="/art-practice/tls-9.jpg" alt="Visitors reading the exhibition booklet" data-i18n-attr-alt="art.views.9" loading="lazy" tabindex="0" role="button" />
+      <section class="exh-sec" id="overview">
+        <p class="exh-label" data-i18n="exh.ov.label">01 — Exhibition Overview</p>
+        <div class="exh-ov">
+          <p data-i18n="exh.ov.p1">The Land of Nothingness (无何有之乡) is a solo exhibition by artist Luna Chen at :iidrr Gallery, New York, on view from August 18 to 27, 2023. Bringing together video, projection, painting, textile, photography and 3D-printed objects, the exhibition takes its title from Zhuangzi's image of a vast, unmarked land where a “useless” tree might finally grow undisturbed — and turns it into a space for asking what belonging means when one belongs nowhere in particular.</p>
+          <p data-i18n="exh.ov.p2">The exhibition unfolds from the artist's own movement between places. Growing up in Quanzhou, the city associated with the origins of Hokkien, and later working and traveling among Shanghai, New York and other cities, she describes a foreignness that neither the metropolis nor the hometown dissolves. Cultural displacement works here less as a subject than as a method: fragments of Hokkien songs, the red tea her mother used to drink and the language of her childhood are reassembled into installations that ask where memory can be kept when the place that holds it lies out of reach.</p>
+          <p data-i18n="exh.ov.p3">Belonging is approached not as a return but as a reinvention. Instead of going back to an origin, the works build provisional dwellings — a room surrounded by painting, a printed blanket, a banner cut from cloth — where the viewer is invited to stand beside the artist. Within them, feminine subjectivity speaks without apology: blood, ritual, grief and desire enter the gallery as material and as language, asserting an interior life that cannot be absorbed into national or familial narratives. The works refuse the part of the homesick daughter; they insist on the artist's right to name her own experience.</p>
+          <p data-i18n="exh.ov.p4">Zhuangzi's philosophy forms the conceptual foundation of the exhibition. His useless tree, and the wild where it may be planted, offer a counter-model to the productivity demanded of the migrant, the woman and the young maker. Inner freedom, here, is not escape but a deliberate uselessness — the freedom to be of no use to anyone, and so to belong, at last, to oneself. The Land of Nothingness is therefore both an archive and a proposal: a record of a restless passage, and an invitation to a dwelling that does not yet exist.</p>
         </div>
-      </div>
+      </section>
 
-      <h2 class="art-sub" data-i18n="art.works.title">Selected Works</h2>
-      <div class="art-works">
-        <figure class="art-work-item">
-          <img class="art-work art-zoom" src="/art-practice/works/work-1.jpg" alt="Journey — 3D Printing Frame, Canvas, Acrylic Paint, LEDs" data-i18n-attr-alt="art.works.1" loading="lazy" tabindex="0" role="button" />
-          <figcaption class="art-cap">
-            <span class="art-cap-item"><span class="art-cap-title" data-i18n="art.works.1.title">Journey</span><span class="art-cap-medium" data-i18n="art.works.1.medium">3D Printing Frame, Canvas, Acrylic Paint, LEDs</span></span>
-          </figcaption>
-        </figure>
-        <figure class="art-work-item">
-          <img class="art-work art-zoom" src="/art-practice/works/work-2.jpg" alt="Journey — 3D Printing Frame, Canvas, Acrylic Paint, LEDs; Qingyuan Mountain — Video" data-i18n-attr-alt="art.works.2" loading="lazy" tabindex="0" role="button" />
-          <figcaption class="art-cap">
-            <span class="art-cap-item"><span class="art-cap-title" data-i18n="art.works.2b.title">Qingyuan Mountain</span><span class="art-cap-medium" data-i18n="art.works.2b.medium">Video</span></span>
-          </figcaption>
-        </figure>
-        <figure class="art-work-item">
-          <img class="art-work art-zoom" src="/art-practice/works/work-3.jpg" alt="My Heart — P5.js" data-i18n-attr-alt="art.works.3" loading="lazy" tabindex="0" role="button" />
-          <figcaption class="art-cap">
-            <span class="art-cap-item"><span class="art-cap-title" data-i18n="art.works.3.title">My Heart</span><span class="art-cap-medium" data-i18n="art.works.3.medium">P5.js</span></span>
-          </figcaption>
-        </figure>
-        <figure class="art-work-item">
-          <img class="art-work art-zoom" src="/art-practice/works/work-6.jpg" alt="“Life lasts a hundred years, why are you sad?” — Banner - Textile; Eliminate My Ego — Painting - Canvas, Spray Paint, Lipsticks, Color Powder" data-i18n-attr-alt="art.works.6" loading="lazy" tabindex="0" role="button" />
-          <figcaption class="art-cap">
-            <span class="art-cap-item"><span class="art-cap-title" data-i18n="art.works.6.title">“Life lasts a hundred years, why are you sad?”</span><span class="art-cap-medium" data-i18n="art.works.6.medium">Banner - Textile</span></span>
-            <span class="art-cap-item"><span class="art-cap-title" data-i18n="art.works.6b.title">Eliminate My Ego</span><span class="art-cap-medium" data-i18n="art.works.6b.medium">Painting - Canvas, Spray Paint, Lipsticks, Color Powder</span></span>
-          </figcaption>
-        </figure>
-        <figure class="art-work-item">
-          <img class="art-work art-zoom" src="/art-practice/works/work-7.jpg" alt="Performance — lying on the grass under a printed blanket" data-i18n-attr-alt="art.works.7" loading="lazy" tabindex="0" role="button" />
-          <figcaption class="art-cap">
-            <span class="art-cap-item"><span class="art-cap-title" data-i18n="art.works.8.title">Eliminate My Ego</span><span class="art-cap-medium" data-i18n="art.works.8.medium">Painting - Canvas, Spray Paint, Lipsticks, Color Powder</span></span>
-          </figcaption>
-        </figure>
-        <figure class="art-work-item">
-          <img class="art-work art-zoom" src="/art-practice/works/work-8.jpg" alt="Eliminate My Ego — Painting - Canvas, Spray Paint, Lipsticks, Color Powder; Me, Blood, and Death — Flag - Textile" data-i18n-attr-alt="art.works.8" loading="lazy" tabindex="0" role="button" />
-          <figcaption class="art-cap">
-            <span class="art-cap-item"><span class="art-cap-title" data-i18n="art.works.8b.title">Me, Blood, and Death</span><span class="art-cap-medium" data-i18n="art.works.8b.medium">Flag - Textile</span></span>
-          </figcaption>
-        </figure>
-        <figure class="art-work-item">
-          <img class="art-work art-zoom" src="/art-practice/works/work-9.jpg" alt="Exhibition Booklet — Pdf" data-i18n-attr-alt="art.works.9" loading="lazy" tabindex="0" role="button" />
-          <figcaption class="art-cap">
-            <span class="art-cap-item"><span class="art-cap-title" data-i18n="art.works.9.title">Exhibition Booklet</span><span class="art-cap-medium" data-i18n="art.works.9.medium">Pdf</span></span>
-          </figcaption>
-        </figure>
-        <figure class="art-work-item">
-          <img class="art-work art-zoom" src="/art-practice/works/work-5.jpg" alt="A Useless Tree — SLA 3D Printing" data-i18n-attr-alt="art.works.5" loading="lazy" tabindex="0" role="button" />
-          <figcaption class="art-cap">
-            <span class="art-cap-item"><span class="art-cap-title" data-i18n="art.works.5.title">A Useless Tree</span><span class="art-cap-medium" data-i18n="art.works.5.medium">SLA 3D Printing</span></span>
-          </figcaption>
-        </figure>
-        <figure class="art-work-item">
-          <img class="art-work art-zoom" src="/art-practice/works/work-4.jpg" alt="Witch Rituals — Photography" data-i18n-attr-alt="art.works.4" loading="lazy" tabindex="0" role="button" />
-          <figcaption class="art-cap">
-            <span class="art-cap-item"><span class="art-cap-title" data-i18n="art.works.4.title">Witch Rituals</span><span class="art-cap-medium" data-i18n="art.works.4.medium">Photography</span></span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
+      <section class="exh-sec" id="views">
+        <p class="exh-label" data-i18n="exh.views.label">02 — Exhibition Views</p>
+        <div class="exh-views">
+          <figure class="exh-view exh-view-wide"><img class="art-zoom" src="/art-practice/tls-8.jpg" alt="Exhibition view — the gallery room with visitors" data-i18n-attr-alt="art.views.8" loading="lazy" tabindex="0" role="button" /></figure>
+          <div class="exh-view-pair">
+            <figure class="exh-view"><img class="art-zoom" src="/art-practice/tls-1.jpg" alt="The Land of Nothingness — visitors at the opening, :iidrr Gallery, New York" data-i18n-attr-alt="art.views.1" loading="lazy" tabindex="0" role="button" /></figure>
+            <figure class="exh-view"><img class="art-zoom" src="/art-practice/tls-7.jpg" alt="Visitors watching the projected video work" data-i18n-attr-alt="art.views.7" loading="lazy" tabindex="0" role="button" /></figure>
+          </div>
+          <div class="exh-view-pair">
+            <figure class="exh-view"><img class="art-zoom" src="/art-practice/tls-9.jpg" alt="Visitors reading the exhibition booklet" data-i18n-attr-alt="art.views.9" loading="lazy" tabindex="0" role="button" /></figure>
+            <figure class="exh-view"><img class="art-zoom" src="/art-practice/tls-3.jpg" alt="Gallery storefront during the day, visitors inside" data-i18n-attr-alt="art.views.3" loading="lazy" tabindex="0" role="button" /></figure>
+          </div>
+          <div class="exh-view-trio">
+            <figure class="exh-view"><img class="art-zoom" src="/art-practice/tls-2.jpg" alt="Gallery storefront at night with the neon sign “The Land of Nothingness”" data-i18n-attr-alt="art.views.2" loading="lazy" tabindex="0" role="button" /></figure>
+            <figure class="exh-view"><img class="art-zoom" src="/art-practice/tls-4.jpg" alt="Visitors entering the gallery" data-i18n-attr-alt="art.views.4" loading="lazy" tabindex="0" role="button" /></figure>
+            <figure class="exh-view"><img class="art-zoom" src="/art-practice/tls-5.jpg" alt="Exhibition signage — :iidrr Gallery, The Land of Nothingness, Mingyue Chen, August 18th to 27th, 2023" data-i18n-attr-alt="art.views.5" loading="lazy" tabindex="0" role="button" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="exh-sec" id="works">
+        <p class="exh-label" data-i18n="exh.works.label">03 — Selected Works</p>
+
+        <div class="exh-group">
+          <h2 class="exh-group-title"><span class="exh-group-no">3.1</span><span data-i18n="exh.grp1">Migration &amp; Memory</span></h2>
+          <figure class="exh-work">
+            <img class="art-zoom" src="/art-practice/works/work-2.jpg" alt="Journey — 3D Printing Frame, Canvas, Acrylic Paint, LEDs; Qingyuan Mountain — Video" data-i18n-attr-alt="art.works.2" loading="lazy" tabindex="0" role="button" />
+            <figcaption class="exh-work-cap"><h3 class="exh-work-title" data-i18n="art.works.2b.title">Qingyuan Mountain</h3><p class="exh-work-medium" data-i18n="art.works.2b.medium">Video</p></figcaption>
+          </figure>
+          <figure class="exh-work">
+            <img class="art-zoom" src="/art-practice/works/work-1.jpg" alt="Journey — 3D Printing Frame, Canvas, Acrylic Paint, LEDs" data-i18n-attr-alt="art.works.1" loading="lazy" tabindex="0" role="button" />
+            <figcaption class="exh-work-cap"><h3 class="exh-work-title" data-i18n="art.works.1.title">Journey</h3><p class="exh-work-medium" data-i18n="art.works.1.medium">3D Printing Frame, Canvas, Acrylic Paint, LEDs</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="exh-group">
+          <h2 class="exh-group-title"><span class="exh-group-no">3.2</span><span data-i18n="exh.grp2">Emotion &amp; Embodiment</span></h2>
+          <figure class="exh-work">
+            <img class="art-zoom" src="/art-practice/works/work-3.jpg" alt="My Heart — P5.js" data-i18n-attr-alt="art.works.3" loading="lazy" tabindex="0" role="button" />
+            <figcaption class="exh-work-cap"><h3 class="exh-work-title" data-i18n="art.works.3.title">My Heart</h3><p class="exh-work-medium" data-i18n="art.works.3.medium">P5.js</p></figcaption>
+          </figure>
+          <figure class="exh-work">
+            <img class="art-zoom" src="/art-practice/works/work-7.jpg" alt="Performance — lying on the grass under a printed blanket" data-i18n-attr-alt="art.works.7" loading="lazy" tabindex="0" role="button" />
+            <figcaption class="exh-work-cap"><h3 class="exh-work-title" data-i18n="art.works.8.title">Eliminate My Ego</h3><p class="exh-work-medium" data-i18n="art.works.8.medium">Painting - Canvas, Spray Paint, Lipsticks, Color Powder</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="exh-group">
+          <h2 class="exh-group-title"><span class="exh-group-no">3.3</span><span data-i18n="exh.grp3">Feminine Identity</span></h2>
+          <figure class="exh-work">
+            <img class="art-zoom" src="/art-practice/works/work-8.jpg" alt="Eliminate My Ego — Painting - Canvas, Spray Paint, Lipsticks, Color Powder; Me, Blood, and Death — Flag - Textile" data-i18n-attr-alt="art.works.8" loading="lazy" tabindex="0" role="button" />
+            <figcaption class="exh-work-cap"><h3 class="exh-work-title" data-i18n="art.works.8b.title">Me, Blood, and Death</h3><p class="exh-work-medium" data-i18n="art.works.8b.medium">Flag - Textile</p></figcaption>
+          </figure>
+          <figure class="exh-work">
+            <img class="art-zoom" src="/art-practice/works/work-4.jpg" alt="Witch Rituals — Photography" data-i18n-attr-alt="art.works.4" loading="lazy" tabindex="0" role="button" />
+            <figcaption class="exh-work-cap"><h3 class="exh-work-title" data-i18n="art.works.4.title">Witch Rituals</h3><p class="exh-work-medium" data-i18n="art.works.4.medium">Photography</p></figcaption>
+          </figure>
+        </div>
+
+        <div class="exh-group">
+          <h2 class="exh-group-title"><span class="exh-group-no">3.4</span><span data-i18n="exh.grp4">Freedom &amp; Transcendence</span></h2>
+          <figure class="exh-work">
+            <img class="art-zoom" src="/art-practice/works/work-5.jpg" alt="A Useless Tree — SLA 3D Printing" data-i18n-attr-alt="art.works.5" loading="lazy" tabindex="0" role="button" />
+            <figcaption class="exh-work-cap"><h3 class="exh-work-title" data-i18n="art.works.5.title">A Useless Tree</h3><p class="exh-work-medium" data-i18n="art.works.5.medium">SLA 3D Printing</p></figcaption>
+          </figure>
+          <figure class="exh-work">
+            <img class="art-zoom" src="/art-practice/works/work-6.jpg" alt="“Life lasts a hundred years, why are you sad?” — Banner - Textile; Eliminate My Ego — Painting - Canvas, Spray Paint, Lipsticks, Color Powder" data-i18n-attr-alt="art.works.6" loading="lazy" tabindex="0" role="button" />
+            <figcaption class="exh-work-cap"><h3 class="exh-work-title" data-i18n="art.works.6.title">“Life lasts a hundred years, why are you sad?”</h3><p class="exh-work-medium" data-i18n="art.works.6.medium">Banner - Textile</p></figcaption>
+          </figure>
+        </div>
+        <!-- TODO(artist): per-work year, dimensions and statements can be added here once supplied. -->
+      </section>
+
+      <section class="exh-sec" id="reflection">
+        <p class="exh-label" data-i18n="exh.refl.label">04 — Artist's Reflection</p>
+        <p class="exh-refl-note" data-i18n="exh.refl.note">Original artist statement, written for the exhibition in 2023.</p>
+        <div class="exh-refl">
+          <p data-i18n="art.1.p1">“The Land of Nothingness 无何有之乡” serves as a sanctuary for me to lay down my restless soul. This exhibition offers an exploration of my spiritual homeland and a contemplation of my personal experiences, drawing inspiration from the teachings of the Chinese philosopher Zhuangzi.</p>
+          <p data-i18n="art.1.p2">The exhibition begins by delving into the conflicts I face with the external world. As a woman who grew up in Quanzhou—a city known for its Hokkien language origins—and as someone who works and travels to various cities, I often feel like a foreigner. This sense of disconnection pervades whether I am in a bustling metropolis or back in my hometown. In places like Shanghai or New York, I feel a deep loneliness, for I alone understand my past and dreams. I attempt to reconnect with my cultural roots through diverse sources, such as Hokkien songs crafted by Taiwanese singers or the red tea my mother used to drink.</p>
+          <p data-i18n="art.1.p3">As I approach my graduation, I find myself reflecting on the reasons for both escaping my hometown and seeking refuge in these urban jungles. This introspection has led me to rediscover my pain, love, and constant nostalgia as a young woman, ultimately inspiring the creation of this exhibition.</p>
+          <p data-i18n="art.1.p4">During this transitional period, I find solace in the teachings of Zhuangzi, a revered Chinese philosopher who championed inner peace and metaphysical self-liberation. In my high school years, I was compelled to memorize quotes from Taoist representatives Zhuangzi and Laozi, which later left a subtle yet profound impact on me. The title of this exhibition is derived from a Zhuangzi quote:</p>
+          <blockquote class="exh-quote">
+            <p class="exh-quote-en" data-i18n="art.1.quote">“You, sir, have a large tree and are troubled because it is of no use - why do you not plant it in a tract where there is nothing else, or in a wide and barren wild?”</p>
+            <p class="exh-quote-zh" data-i18n="art.1.quoteZh">今子有大树，患其无用，何不树之于无何有之乡</p>
+          </blockquote>
+          <p data-i18n="art.1.p5">Here, Zhuangzi underscores the significance of a carefree inner shelter for individuals. By juxtaposing my personal experiences with Zhuangzi's carefree spiritual portrayal, I strive to attain the ideal state he describes. My goal is to utilize this journey to heal past wounds and uneasy feelings as someone living abroad, seeking inner peace and a spiritual haven within a sense of belonging.</p>
+        </div>
+      </section>
+
+      <section class="exh-sec" id="catalogue">
+        <p class="exh-label" data-i18n="exh.cat.label">05 — Exhibition Catalogue</p>
+        <div class="exh-cat">
+          <figure class="exh-cat-fig"><img class="art-zoom" src="/art-practice/works/work-9.jpg" alt="Exhibition Booklet — Pdf" data-i18n-attr-alt="art.works.9" loading="lazy" tabindex="0" role="button" /></figure>
+          <div class="exh-cat-text">
+            <h2 class="exh-cat-title" data-i18n="exh.cat.title">Exhibition Booklet</h2>
+            <p class="exh-cat-desc" data-i18n="exh.cat.desc">The original exhibition booklet for The Land of Nothingness, available as a PDF.</p>
+            <a class="exh-btn" href="/art-practice/catalogue/the-land-of-nothingness-catalogue.pdf" target="_blank" rel="noopener" data-i18n="exh.cat.btn">View Catalogue →</a>
+          </div>
+        </div>
+      </section>
+    </article>
   </main>
 
   <ArtLightbox />
