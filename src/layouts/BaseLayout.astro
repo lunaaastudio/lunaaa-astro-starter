@@ -168,8 +168,7 @@ const {
           "art.2.2.title": "Rising",
           "art.2.2.p1": "Rising is a collaborative, interactive experience built around a real-world environmental crisis. It brings together scientific modeling, an interactive installation and a card game: five players step into the installation, where animated projections and procedural lighting shift with projected climate data for New York City and the polar regions, from 2022 to 2042.",
           "art.2.2.p2": "As project director I led concept iteration and prototyping, and integrated physical computing, game mechanics, animation, UI and sound. Built in 2022 with Arduino Uno, Unity and Python, with Annie Li (physical computing), Ruijie Sun (data modeling), Henry Haoyu Wang and Marjorie Yang (animation), and Leo Ji (game design). Presented at Cumulus Conference Detroit 2022 and This Is Not A Drill at NYU Bobst Library.",
-          "art.2.2.alt": "Rising — installation view with projected game interface",
-          "art.2.2.cta": "Watch video →",
+          "art.2.2.video": "Rising — installation video",
           "art.2.2.shot1": "Rising — installation view 2",
           "art.2.2.shot2": "Rising — installation view 3",
           "art.2.2.shot3": "Rising — installation view 4",
@@ -402,8 +401,7 @@ const {
           "art.2.2.title": "Rising",
           "art.2.2.p1": "Rising 是一件围绕真实环境危机展开的协作式互动体验，把科学建模、互动装置与卡牌游戏融为一体：五位玩家走进装置现场，投影动画与程序化灯光会随 2022 至 2042 年纽约市与极地地区的气候数据预测而变化。",
           "art.2.2.p2": "我担任项目负责人，负责概念迭代与原型制作，并整合物理计算、游戏机制、动画、界面与声音。作品于 2022 年以 Arduino Uno、Unity 与 Python 制作，合作者包括 Annie Li（物理计算）、Ruijie Sun（数据建模）、Henry Haoyu Wang 与 Marjorie Yang（动画）、Leo Ji（游戏设计）。曾展于 Cumulus Conference Detroit 2022，以及纽约大学 Bobst 图书馆的 This Is Not A Drill 展览。",
-          "art.2.2.alt": "Rising——装置现场，投影的游戏界面",
-          "art.2.2.cta": "观看视频 →",
+          "art.2.2.video": "Rising——装置现场视频",
           "art.2.2.shot1": "Rising——装置现场 2",
           "art.2.2.shot2": "Rising——装置现场 3",
           "art.2.2.shot3": "Rising——装置现场 4",
@@ -508,6 +506,10 @@ const {
         document.querySelectorAll("[data-i18n-attr-title]").forEach((el) => {
           const v = I18N[lang][el.dataset.i18nAttrTitle];
           if (v != null) el.setAttribute("data-title", v);
+        });
+        document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+          const v = I18N[lang][el.dataset.i18nTitle];
+          if (v != null) el.setAttribute("title", v);
         });
         document.querySelectorAll("[data-i18n-attr-alt]").forEach((el) => {
           const v = I18N[lang][el.dataset.i18nAttrAlt];
