@@ -105,3 +105,11 @@
   .art-game-ph-no{font-size:13px}
   .art-game-ph-role{font-size:11.5px}
 }
+
+/* Artist statement — intro block under the ART PRACTICE heading (label + lede + 2 paragraphs) */
+.art-statement{margin-top:26px;max-width:760px}
+.art-statement-label{margin:0;font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--purple)}
+.art-statement-body{margin-top:12px}
+.art-statement-body p{margin:0 0 12px;font-size:15px;line-height:1.75;color:rgba(28,18,48,.78)}
+.art-statement-body p:last-child{margin-bottom:0}
+.art-statement-body .art-statement-lede{font-size:17px;line-height:1.65;color:var(--ink)}
