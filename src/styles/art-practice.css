@@ -79,3 +79,28 @@
   .art-thread-title{font-size:17px}
   .art-thread-desc{font-size:15px}
 }
+
+/* Interactive Narrative Game — case-study layout from the reference mock: title + subtitle, 2:1 hero, blurb, 2x2 stills, 2:1 closing shot. Each slot is a .art-game-frame; with no photo yet it holds a .art-game-ph placeholder (light lavender for the hero, near-black for the stills) that is swapped for a .art-zoom <img> once the photo arrives. */
+.art-game-title{margin:40px 0 0;font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink)}
+.art-game-meta{margin:8px 0 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.art-game-frame{margin:0;position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--rule);background:var(--mist)}
+.art-game-hero{margin-top:26px;aspect-ratio:2/1}
+.art-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.art-game-grid .art-game-frame{aspect-ratio:3/2}
+.art-game-wide{margin-top:12px;aspect-ratio:2/1}
+.art-game-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
+.art-game-ph-no{font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:.06em}
+.art-game-ph-role{font-size:12.5px;letter-spacing:.04em}
+.art-game-hero .art-game-ph{background:linear-gradient(135deg,#ede9fe,#ddd6fe 55%,#c4b5fd);color:#3b2a68}
+.art-game-hero .art-game-ph-role{color:rgba(59,42,104,.72)}
+.art-game-grid .art-game-ph,.art-game-wide .art-game-ph{background:#0b0b0d;color:#efe9de}
+.art-game-grid .art-game-ph-role,.art-game-wide .art-game-ph-role{color:rgba(239,233,222,.58)}
+.art-game-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:640px){
+  .art-game-title{font-size:20px;margin-top:30px}
+  .art-game-hero,.art-game-wide{aspect-ratio:16/9}
+  .art-game-grid{gap:8px;margin-top:8px}
+  .art-game-wide{margin-top:8px}
+  .art-game-ph-no{font-size:13px}
+  .art-game-ph-role{font-size:11.5px}
+}
