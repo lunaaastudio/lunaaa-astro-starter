@@ -30,8 +30,15 @@
 .exh-views{display:flex;flex-direction:column;gap:30px;margin-top:38px}
 .exh-view{margin:0}
 .exh-view img{display:block;width:100%;height:auto;cursor:zoom-in}
-.exh-view-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;align-items:start}
-.exh-view-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;align-items:start}
+/* Exhibition Views — a flush wall instead of loose pairs/trios. Every landscape view fills an
+   identical 3:2 box (object-fit:cover), so each row ends flush and never leaves a hole under the
+   shorter photos. The one portrait view (the gallery signage) spans two rows; its cell height
+   matches the 3:4 frame exactly, so the photo keeps its full composition. */
+.exh-view-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.exh-view-land,.exh-view-tall{position:relative;overflow:hidden}
+.exh-view-land{aspect-ratio:3/2}
+.exh-view-land img,.exh-view-tall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.exh-view-tall{grid-row:span 2}
 
 .exh-group{margin-top:72px}
 .exh-group-title{display:flex;align-items:baseline;gap:18px;margin:0 0 32px;font-family:var(--display);font-weight:500;font-size:clamp(24px,2.3vw,34px);line-height:1.15;color:var(--ink)}
@@ -61,6 +68,7 @@
 .exh-btn:hover{border-color:var(--purple);color:var(--purple)}
 
 @media (max-width:900px){
+  .exh-view-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
   .exh-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
   .exh-sec{margin-top:76px}
   .exh-cat{grid-template-columns:1fr;gap:32px;align-items:start}
@@ -72,7 +80,8 @@
   .exh-title-alt{letter-spacing:.3em}
   .exh-hero{margin-top:32px}
   .exh-views{gap:18px}
-  .exh-view-pair,.exh-view-trio{grid-template-columns:1fr;gap:18px}
+  .exh-view-wall{grid-template-columns:1fr;gap:18px}
+  .exh-view-tall{grid-row:auto;aspect-ratio:3/4}
   .exh-group{margin-top:52px}
   .exh-group-title{gap:12px}
   .exh-work{margin-bottom:38px}
