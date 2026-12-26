@@ -74,6 +74,7 @@ body.theme-dark .art-entry-shots .art-shot{aspect-ratio:2/3}
 /* interactive narrative game: display title + hairline placeholder frames, matching the other dark entries */
 body.theme-dark .art-game-title{margin-top:44px;font-family:var(--display);font-weight:500;font-size:26px;line-height:1.2}
 body.theme-dark .art-game-meta{margin-top:10px;font-size:12px;letter-spacing:.16em;color:var(--muted)}
+body.theme-dark .art-game-show{margin-top:6px;font-size:12px;letter-spacing:.16em;color:var(--muted)}
 body.theme-dark .art-game-frame{border-radius:2px;border-color:rgba(239,233,222,.08);background:var(--mist)}
 
 /* 03 paintings: hung like a wall, never cropped */

@@ -83,6 +83,7 @@
 /* Interactive Narrative Game — case-study layout from the reference mock: title + subtitle, 2:1 hero, blurb, 2x2 stills, 2:1 closing shot. Each slot is a .art-game-frame; with no photo yet it holds a .art-game-ph placeholder (light lavender for the hero, near-black for the stills) that is swapped for a .art-zoom <img> once the photo arrives. */
 .art-game-title{margin:40px 0 0;font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink)}
 .art-game-meta{margin:8px 0 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.art-game-show{margin:6px 0 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .art-game-frame{margin:0;position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--rule);background:var(--mist)}
 .art-game-hero{margin-top:26px;aspect-ratio:2/1}
 .art-game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}

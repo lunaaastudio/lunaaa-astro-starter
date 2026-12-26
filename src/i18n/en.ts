@@ -204,6 +204,7 @@ export const en = {
     "art.game.title": "Interactive Narrative Game",
     "art.game.1.title": "The Little Shelter",
     "art.game.1.meta": "Interactive Narrative Game · Digital Art",
+    "art.game.1.show": "Group Exhibition · A Year of Magical Thinking — Leerform, Bushwick, NY · Curated by Julie McKim",
     "art.game.1.desc": "A hand-drawn interactive narrative exploring anxiety, inner conflict, and the search for emotional shelter.",
     "art.game.1.hero": "The Little Shelter — exhibition view: two visitors in front of the monitor and laptop running the game",
     "art.game.1.cap1": "The Little Shelter — installation view: monitor and laptop on a white desk with two character figurines and printed photos",

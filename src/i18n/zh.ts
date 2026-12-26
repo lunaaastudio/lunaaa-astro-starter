@@ -204,6 +204,7 @@ export const zh: Messages = {
     "art.game.title": "互动叙事游戏",
     "art.game.1.title": "The Little Shelter",
     "art.game.1.meta": "互动叙事游戏 · 数字艺术",
+    "art.game.1.show": "群展「A Year of Magical Thinking」—— Leerform，纽约 Bushwick · 策展人 Julie McKim",
     "art.game.1.desc": "一部手绘的互动叙事作品，探索焦虑、内心冲突，以及对情感庇护所的寻找。",
     "art.game.1.hero": "The Little Shelter —— 展览现场：两位观众站在显示游戏画面的电视与笔记本电脑前",
     "art.game.1.cap1": "The Little Shelter —— 装置现场：白色桌台上的电视与笔记本电脑，旁边摆着两个角色人偶与打印照片",
