@@ -37,6 +37,9 @@
 .exh-view-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
 .exh-view-land{position:relative;overflow:hidden;aspect-ratio:3/2}
 .exh-view-land img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+/* The closing tile spans the full row and is therefore rendered about twice as large as the
+   others, so it has to be a high-resolution capture (>=3200px wide) or it upscales and goes soft.
+   Smaller captures belong in the regular cells, where they simply downscale and stay sharp. */
 .exh-view-wall > .exh-view:last-child:nth-child(3n+1){grid-column:1/-1}
 
 .exh-group{margin-top:72px}
